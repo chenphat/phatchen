@@ -1,0 +1,42 @@
+{
+  "hook": {
+    "file": "audio/hook.mp3",
+    "frames": 116
+  },
+  "point1": {
+    "file": "audio/point1.mp3",
+    "frames": 290
+  },
+  "point2": {
+    "file": "audio/point2.mp3",
+    "frames": 211
+  },
+  "point3": {
+    "file": "audio/point3.mp3",
+    "frames": 252
+  },
+  "tableIntro": {
+    "file": "audio/tableIntro.mp3",
+    "frames": 86
+  },
+  "row1": {
+    "file": "audio/row1.mp3",
+    "frames": 99
+  },
+  "row2": {
+    "file": "audio/row2.mp3",
+    "frames": 122
+  },
+  "row3": {
+    "file": "audio/row3.mp3",
+    "frames": 108
+  },
+  "row4": {
+    "file": "audio/row4.mp3",
+    "frames": 94
+  },
+  "outro": {
+    "file": "audio/outro.mp3",
+    "frames": 174
+  }
+}
