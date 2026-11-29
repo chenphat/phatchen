@@ -7,7 +7,7 @@ A complete 31-lesson training course on using Claude in accounting work, applyin
 | File | What it is |
 |---|---|
 | `00_Case_Study_TLP.md` | Company profile, framework map (SME Sections vs full CIFRS), land use, cohorts, ELC operating lease, financial statements |
-| `01_Module1_Financial_Analysis.md` | 9 lessons: ratios, PVM, cost per tonne, CIAS 16/41, CIFRS 16, NPV, scenarios |
+| `01_Module1_Financial_Analysis.md` | 9 lessons: ratios, PVM, cost per tonne, Sections 17/34 bearer plants and produce, Section 20 ELC lease, NPV, scenarios |
 | `02_Module2_Reports_Audit.md` | 7 lessons: management report, FS notes, board commentary, PBC, payroll testing, roll-forward, auditor queries |
 | `03_Module3_Spreadsheets.md` | 6 lessons: formulas, data cleaning, pivots, depreciation with lease cap, lease schedule, reconciliations |
 | `04_Module4_Client_Emails.md` | 5 lessons: Khmer/English emails, receivables, CEO explanations, GDT letters, board bad news |
