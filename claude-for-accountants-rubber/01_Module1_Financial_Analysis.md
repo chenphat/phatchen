@@ -1,16 +1,20 @@
 # Module 1 — Claude for Financial Analysis (9 lessons)
 
-**Module outcome:** Participants use Claude to analyse a rubber plantation's performance and accounting judgements. Every output is checked against the source data and CIFRS before anyone relies on it.
+**Framework:** CIFRS for SMEs, Third Edition (IFRS for SMEs Accounting Standard, February 2025). Section references are to the Standard. Verify every paragraph number against the official text before using it in an assessed answer or a deliverable.
+
+**Module outcome:** Participants use Claude to analyse a rubber plantation's performance and accounting judgements. Every output is checked against the source data and CIFRS for SMEs 3E before anyone relies on it.
 
 **Standard prompt frame used throughout the course (R-C-T-F-C):**
 
 | | Meaning | TLP example |
 |---|---|---|
-| **R**ole | Who Claude should act as | "Act as a senior IFRS reporting accountant in Cambodia" |
-| **C**ontext | Facts, data, standards | Case facts, workbook sheet, CIFRS |
+| **R**ole | Who Claude should act as | "Act as a senior accountant in Cambodia applying CIFRS for SMEs, Third Edition" |
+| **C**ontext | Facts, data, standards | Case facts, workbook sheet, the relevant Section |
 | **T**ask | One clear job | "Calculate and explain the price/volume/mix variance" |
 | **F**ormat | Shape of the answer | Table + 5 bullet commentary, USD '000 |
-| **C**heck | How Claude should self-verify | "Show workings, reconcile to total revenue, list assumptions" |
+| **C**heck | How Claude should self-verify | "Show workings, reconcile to total revenue, cite Sections, list assumptions" |
+
+> **Framework tip for every prompt:** say "CIFRS for SMEs, **Third Edition** (2025)". Otherwise Claude may answer from the 2015 edition (for example, bearer plants in Section 34, or the old Section 23) or from full IFRS (for example, IFRS 16 leases or IFRS 9 expected credit losses).
 
 ---
 
@@ -21,22 +25,34 @@
 **Key points**
 1. Claude is a drafting and analysis assistant. It is not the preparer of record. The accountant signs and is responsible.
 2. **Confidentiality:** before uploading, remove personal data such as tapper names, bank accounts and ID numbers. Replace them with codes (T0001). Follow company policy and the Law on Personal Data Protection when it applies.
-3. Claude can be wrong on **local rules**: tax rates, GDT deadlines, NSSF ceilings, Prakas numbers. Always confirm with the primary source.
+3. Claude can be wrong on **local rules**: tax rates, GDT deadlines, NSSF ceilings, Prakas numbers. It can also mix up the **2015 and 2025 editions** of the SME Standard. Always confirm with the primary source.
 4. Ask Claude to **show workings** so you can check its arithmetic.
 
 **Prompt to try**
 ```text
-Act as a senior financial accountant for a Cambodian rubber plantation reporting under CIFRS.
+Act as a senior accountant for a Cambodian rubber plantation reporting under CIFRS for SMEs,
+Third Edition (2025).
 Context: I will paste case facts for Tonle Latex Plantation (TLP), a fictional 100,000 ha ELC
 signed 1 July 2007 for 50 years.
-Task: Summarise in 8 bullets the main accounting areas an auditor would focus on for this business.
-Format: bullet list, each bullet = area + relevant standard + why it is risky.
-Check: flag anything you are unsure applies in Cambodia so I can verify it.
+Task: Summarise in 8 bullets the main accounting areas an auditor would focus on.
+Format: bullet list, each bullet = area + relevant Section of the SME Standard + why it is risky.
+Check: flag anything that differs between the 2015 and 2025 editions, and anything you are unsure
+applies in Cambodia, so I can verify it.
 ```
 
-**What good output looks like:** bearer plants (CIAS 16), agricultural produce (CIAS 41), ELC lease (CIFRS 16), impairment (CIAS 36) when rubber prices fall, revenue and Incoterms cut-off (CIFRS 15), inventory and processing loss (CIAS 2), borrowing costs during the immature phase (CIAS 23), taxes and NSSF, and land rights and community and environmental obligations (CIAS 37).
+**What good output looks like:**
+- Bearer plants (Section 17, new in 3E)
+- Latex produce at harvest (Section 34)
+- ELC as an operating lease and commitments disclosure (Section 20)
+- Impairment when rubber prices fall (Section 27)
+- Revenue, Incoterms cut-off and moisture claims as variable consideration (Section 23)
+- Inventory and processing loss (Section 13)
+- Borrowing costs expensed (Section 25)
+- Receivables impairment on the incurred-loss model (Section 11)
+- Taxes, NSSF and seniority indemnity (Sections 28–29)
+- Land rights and community and environmental obligations (Section 21)
 
-**Practice task:** Rewrite this weak prompt using R-C-T-F-C: *"tell me about rubber accounting"*. Compare the two outputs.
+**Practice task:** Rewrite this weak prompt using R-C-T-F-C: *"tell me about rubber accounting"*. Compare the two outputs. Then run the strong prompt again without "Third Edition" and spot the differences.
 
 ---
 
@@ -51,46 +67,51 @@ Check: flag anything you are unsure applies in Cambodia so I can verify it.
 
 ```text
 You support the finance team of Tonle Latex Plantation Co., Ltd. (fictional).
-- Framework: CIFRS. Currency USD; KHR 4,100 = USD 1 for tax illustrations.
-- Bearer plants at cost less depreciation, 25 years from first tapping, capped at ELC expiry 30/6/2057.
-- ELC accounted for as a lease under CIFRS 16, IBR 8%.
-- Always show workings, state assumptions, and mark Cambodian tax/legal points "VERIFY".
+- Framework: CIFRS for SMEs, Third Edition (2025), early-applied from 1 Jan 2025.
+  Never apply full IFRS (IFRS 16, IFRS 9 ECL, IAS 23 capitalisation) unless I ask for a comparison.
+- Currency USD; KHR 4,100 = USD 1 for tax illustrations.
+- Bearer plants: Section 17, cost model, 25 years from first tapping, limited by ELC expiry 30/6/2057.
+- Latex: Section 34, fair value less costs to sell at harvest, then Section 13.
+- ELC: Section 20 operating lease, USD 600,000 a year straight line.
+- Borrowing costs expensed (Section 25). Receivables impairment: Section 11 incurred loss.
+- Always show workings, cite Sections, state assumptions, and mark Cambodian tax/legal points "VERIFY".
 - Write in clear English; give a Khmer summary when asked.
 ```
 
-**Practice task:** Ask the Project *"What is the depreciation charge for bearer plants in FY2026 and why?"* Expected answer: **USD 8,592,000**. All seven cohorts are in their productive life and none passes 2057.
+**Practice task:** Ask the Project *"What is the depreciation charge for bearer plants in FY2026 and why?"* Expected answer: **USD 8,592,000**. All seven cohorts are in their productive life and none passes 2057 (Section 17.18–17.21).
 
 ---
 
 ## Lesson 1.3 — Ratio analysis of FY2024 vs FY2025
 
-**Data:** `Financial_Statements`
+**Data:** `Financial_Statements` (CIFRS for SMEs 3E, 2024 restated)
 
 **Prompt to try**
 ```text
 Using the attached TLP statements (USD '000), calculate for 2024 and 2025:
-gross margin, net margin, ROE (average equity), debt-to-equity (loan + lease liability),
+gross margin, net margin, ROE (average equity), debt-to-equity (bank loan),
 current ratio (treat USD 6,000k of loan as current), receivable days (365),
-interest cover (EBIT / total finance cost), revenue per planted hectare (62,000 ha).
+interest cover (EBIT / finance cost), revenue per planted hectare (62,000 ha).
 Present a table, then 6 bullets of commentary for the Board. Show the formula used for each ratio.
+Then explain how the ratios would differ if TLP applied full CIFRS 16 to the ELC.
 ```
 
-**Answer key (check Claude against this)**
+**Answer key**
 
 | Ratio | 2024 | 2025 |
 |---|---|---|
-| Gross margin | 40.9% | 44.4% |
-| Net margin | 23.5% | 27.3% |
-| ROE (avg equity 2025: 157,904) | n/a | 25.8% |
-| Debt / equity | 72,886 / 150,000 = 0.49 | 66,836 / 165,808 = 0.40 |
-| Current ratio | ≈2.8× | ≈3.7× |
+| Gross margin | 40.6% | 44.1% |
+| Net margin | 23.6% | 27.3% |
+| ROE (avg equity 2025: 157,958) | n/a | 25.9% |
+| Debt / equity | 66,000 / 150,000 = 0.44 | 60,000 / 165,916 = 0.36 |
+| Current ratio | 42,148 / 15,500 = 2.7× | 63,056 / 17,300 = 3.6× |
 | Receivable days | 39 | 45 |
-| Interest cover | (38,991+5,384)/5,384 = 8.2× | (51,010+4,961)/4,961 = 11.3× |
+| Interest cover | (39,131+4,830)/4,830 = 9.1× | (51,146+4,410)/4,410 = 12.6× |
 | Revenue per planted ha | USD 2,139 | USD 2,415 |
 
-**Discussion:** Margins improved mainly because of price (see 1.4). Receivable days rose by 6 days, which links to the overdue export invoices in Lesson 4.2. Cash grew strongly even after a USD 25m dividend.
+**Framework comparison:** under full CIFRS 16 the ELC adds about USD 6.8m of lease liability to debt. Rent is replaced by depreciation plus interest, so EBITDA rises and interest cover falls. Under the SME Section 20 operating-lease model, the commitment sits only in the notes (USD 18.9m undiscounted). Analysts should adjust for it when comparing TLP with a full-CIFRS peer.
 
-**Check before you trust it:** Claude sometimes uses closing rather than average equity, or leaves out the lease liability from debt. Make it state its definitions.
+**Check before you trust it:** Claude sometimes uses closing rather than average equity. Make it state its definitions.
 
 ---
 
@@ -109,10 +130,10 @@ English for a non-finance director.
 
 **Answer key (USD)**
 * Revenue 2024: 132,642,500; 2025: 149,742,500. Change **+17,100,000**.
-* Price variance **+11,080,500** (all grades priced higher; SVR 3L +150/t).
-* Volume variance **+6,242,000** (+4,000 t × average 2024 price 1,560.5).
-* Mix variance **−222,500** (shift from SVR 10 towards lower-priced SVR 20).
+* Price variance **+11,080,500**; volume variance **+6,242,000**; mix variance **−222,500**.
 * Check: 11,080,500 + 6,242,000 − 222,500 = 17,100,000 ✔
+
+**SME link:** Revenue is recognised under Section 23. The Third Edition rewrote it on the five-step model, using the word "promise" for what IFRS 15 calls a performance obligation. For TLP each shipment is a single promise satisfied at a point in time when control passes under the Incoterm (23.57–23.59). The PVM analysis is not affected, because recognised amounts didn't change on transition (see file 07).
 
 **Practice task:** Ask Claude to redo the analysis using the 2025 mix as the base and explain why the split changes even though the total doesn't.
 
@@ -125,28 +146,32 @@ English for a non-finance director.
 **Prompt to try**
 ```text
 For TLP 2025 (89,000 t sold), build a cost-per-tonne statement split into
-(a) variable cash cost, (b) fixed cash cost, (c) non-cash depreciation, (d) admin and finance cost.
-Calculate: cash breakeven price, full-cost breakeven price, average selling price,
-contribution per tonne and margin of safety. Classify tapping labour, fertiliser,
-processing, field overhead and freight by cost behaviour and justify each.
+(a) variable cash cost, (b) fixed cash cost incl. ELC land rent USD 600k, (c) non-cash depreciation,
+(d) admin and finance cost. Calculate: cash breakeven price, full-cost breakeven price,
+average selling price, contribution per tonne and margin of safety. Classify each cost by behaviour.
+Note how Section 13 (inventory cost) and Section 34 (produce at harvest) affect the cost of
+rubber held in stock.
 ```
 
 **Answer key (USD per tonne, 2025)**
 
 | Element | USD/t |
 |---|---|
-| Tapping labour 410 + processing 115 + freight 45 (variable) | 570 |
+| Tapping 410 + processing 115 + freight 45 (variable) | 570 |
 | Field upkeep & fertiliser (semi-variable) | 215 |
 | Field overhead (fixed) | 70 |
-| **Cash cost of production + freight** | **855** |
-| Depreciation (8,592 + 2,400 + 185 = 11,177k ÷ 89,000) | 126 |
+| ELC land rent (fixed, 600k ÷ 89,000) | 7 |
+| **Cash cost incl. freight** | **≈862** |
+| Depreciation (8,592 + 2,400 = 10,992k ÷ 89,000) | 124 |
 | Admin (6,500k ÷ 89,000) | 73 |
-| Finance cost (4,961k ÷ 89,000) | 56 |
-| **Full cost per tonne** | **≈1,109** |
+| Finance cost (4,410k ÷ 89,000) | 50 |
+| **Full cost per tonne** | **≈1,108** |
 | Average price (149,742,500 ÷ 89,000) | 1,682.5 |
-| Margin of safety vs full cost | (1,682.5 − 1,109) ÷ 1,682.5 = **34%** |
+| Margin of safety vs full cost | (1,682.5 − 1,108) ÷ 1,682.5 = **34%** |
 
-**Teaching point:** Most of a plantation's costs are committed for the year. Tappers must be retained and fields maintained even when prices drop. Ask Claude why "variable" tapping labour behaves as a step-fixed cost in practice.
+**Teaching points**
+* Under Section 34, latex enters inventory at **fair value less costs to sell at harvest**, not at field cost. Factory conversion costs are then added under Section 13. If the field-latex market price is well above field cost, a harvest gain appears in profit or loss. The management cost-per-tonne report and the statutory inventory value then differ. Ask Claude to reconcile the two.
+* Under Section 25, interest on the bank loan is never part of inventory or tree cost.
 
 ---
 
@@ -154,47 +179,54 @@ processing, field overhead and freight by cost behaviour and justify each.
 
 **Prompt to try**
 ```text
-Draft a 1-page technical memo for TLP's audit file:
-Issue: How should rubber trees and the latex on them be accounted for under CIFRS?
-Cover: definition of bearer plant (CIAS 41.5 / CIAS 16), why rubber trees qualify,
-treatment during the immature period (capitalise like self-constructed PPE),
-when depreciation starts, latex as agricultural produce (fair value less costs to sell at the
-point of harvest, then CIAS 2), rubberwood at end of life, and the 'remote likelihood of sale
-as produce' test. Conclude, and list references to paragraphs I must verify.
+Draft a 1-page technical memo for TLP's audit file under CIFRS for SMEs, Third Edition:
+Issue: How should rubber trees and the latex on them be accounted for?
+Cover: the 3E change moving bearer plants from Section 34 into Section 17 (17.3(a), 34.2-34.2B);
+the "separately measurable without undue cost or effort" condition; why rubber trees qualify
+(remote likelihood of sale as produce, rubberwood only incidental scrap); immature period
+(accumulate cost, no depreciation until capable of commercial tapping, 17.20); borrowing costs
+expensed under Section 25; latex as produce under Section 34 (fair value model if readily
+determinable without undue cost or effort, otherwise cost model; produce at harvest at fair value
+less costs to sell either way); and the A49 transition option. Conclude, and list paragraphs
+I must verify.
 ```
 
 **What good output looks like**
-* Rubber trees are **bearer plants**: living plants used to produce latex over more than one period, with only a remote chance of being sold as produce. Rubberwood sold at the end of life is an incidental scrap sale. → CIAS 16 at cost (or revaluation).
-* Immature costs (clearing, planting, 6 years of upkeep, qualifying borrowing costs) are capitalised as **bearer plants under construction**. Depreciation starts when the trees are capable of commercial tapping (year 7).
-* Latex is **agricultural produce**. It is measured at fair value less costs to sell **at the point of harvest** (CIAS 41.13), and that value becomes the CIAS 2 cost. Latex hanging in cups at the reporting date is usually immaterial because collection happens daily, but say so in the memo.
-* Factory processing into SVR is an ordinary CIAS 2 conversion cost.
+* Rubber trees are **bearer plants**. They produce latex over more than one period and the chance of selling them as produce is remote; rubberwood at the end of life is incidental scrap. Since the Third Edition they are **PPE under Section 17**, at cost (or the revaluation model by class).
+* The immature plantation accumulates clearing, planting and upkeep costs. **Borrowing costs are expensed** (Section 25), which differs from full CIFRS and CIAS 23. Depreciation starts when the trees can be tapped commercially (year 7).
+* Latex is agricultural produce under **Section 34**. At harvest it is measured at fair value less costs to sell, and that amount becomes its Section 13 cost (34.5 / 34.9). Latex in cups at the reporting date is usually immaterial.
+* **Transition:** an entity coming from the 2015 edition may use the fair value of bearer plants at the start of the earliest period presented as **deemed cost**, with the difference taken to opening retained earnings (A49). TLP chose not to. See the exercise in file 07.
 
-**Practice task:** Ask Claude to argue the opposite view, that trees should sit under CIAS 41 at fair value. Then ask it to rebut its own argument. This is a good exercise in critical reading.
+**Practice task:** Ask Claude to compare this treatment with the 2015 edition, where trees were biological assets in Section 34, and with full CIFRS (CIAS 16/41). Ask it to identify the one difference that changes TLP's figures: borrowing costs.
 
 ---
 
-## Lesson 1.7 — The ELC as a lease and the depreciation cap
+## Lesson 1.7 — The ELC under Section 20 and the depreciation cap
 
-**Data:** `Lease_IFRS16`, `Planting_Cohorts`
+**Data:** `ELC_Operating_Lease`, `Compare_CIFRS16_Lease`, `Planting_Cohorts`
+
+> **Important 3E point:** The IASB did **not** align Section 20 with IFRS 16 in the Third Edition. It deferred that to the next comprehensive review. SMEs still classify leases as **finance or operating**, and operating lessees recognise no right-of-use asset.
 
 **Prompt to try**
 ```text
-TLP holds a 50-year ELC (1/7/2007 to 30/6/2057) with an annual fee of USD 600,000 paid
-31 December in arrears (final USD 300,000 on 30/6/2057). CIFRS 16 adopted 1/1/2019 using the
-modified retrospective approach (ROU = liability). IBR 8%.
-1. Is the ELC a lease under CIFRS 16? Discuss identified asset, right to control, substantive
-   rights of the State.
-2. Calculate the lease liability at 1/1/2019 and the 2026 interest, payment and closing balance.
-3. TLP plans to replant the 2008 cohort in 2036. First tapping would be 2043. Over what period
-   should those new trees be depreciated, and why?
+TLP holds a 50-year ELC (1/7/2007 to 30/6/2057) over State land, with an annual fee of
+USD 600,000 paid 31 December in arrears (final USD 300,000 on 30/6/2057). TLP applies
+CIFRS for SMEs, Third Edition.
+1. Classify the ELC as a finance or operating lease under Section 20. Discuss each indicator
+   (transfer of ownership, purchase option, lease term vs economic life of land, PV of payments
+   vs fair value, specialised nature) and conclude.
+2. Show the 2026 accounting (annual and monthly) and the 31/12/2025 commitments disclosure.
+3. Compare with full CIFRS 16 (liability at 1/1/2019 USD 7,112,821, IBR 8%) - what would change
+   in the 2026 statement of financial position and profit or loss?
+4. TLP plans to replant the 2008 cohort in 2036 (first tapping 2043). Over what period should
+   those trees be depreciated under Section 17, and why?
 ```
 
 **Answer key**
-1. Yes. The land is specified (an identified asset). TLP gets substantially all the economic benefits and directs its use. The State's protective rights (environmental compliance, the right to cancel for breach) don't remove control.
-2. Liability at 1/1/2019 **USD 7,112,821**. 2026: opening 6,836,442, interest **546,915**, payment 600,000, closing **6,783,358**.
-3. 25 years would run to 2067, but the ELC ends 30/6/2057. Unless renewal is **reasonably certain**, depreciate over **14.5 years** (2043 to 30/6/2057). That raises the annual charge by about 72% compared with a 25-year life, a key input to Lesson 1.8.
-
-**Discussion:** Variable fees, such as any linked to revenue, would be left out of the liability. Ask Claude what would change if the fee were indexed to CPI.
+1. **Operating lease.** Ownership never transfers and there is no purchase option. Land has an indefinite economic life against a 50-year term. The PV of fees (about USD 7m) is tiny compared with the fair value of 100,000 ha. The asset is not specialised. Substantially all the risks and rewards of ownership stay with the State. This is a **judgement**, so disclose it.
+2. **Accounting:** expense USD 600,000 a year on a straight-line basis (USD 50,000 a month: Dr ELC land rent / Cr Accrued ELC rent). On 31 December: Dr Accrued ELC rent 600,000 / Cr Bank 600,000. **Commitments at 31/12/2025:** ≤1 year 600k; 1–5 years 2,400k; >5 years 15,900k; total **18,900k**.
+3. **Full CIFRS 16 comparison for 2026:** ROU depreciation 184,749 and interest 546,915 (total 731,664) replace rent of 600,000. The SoFP would show an ROU asset of about 5.63m and a liability of 6.78m. Profit under CIFRS 16 is lower in the early years, because interest is front-loaded.
+4. The trees' useful life is 25 years (to 2067), but Section 17.21 requires the entity to consider legal limits on use, such as **the expiry of the related lease**. Unless renewal is reasonably certain, depreciate over **14.5 years** (2043 to 30/6/2057). The annual charge rises by about 72%.
 
 ---
 
@@ -212,9 +244,12 @@ Using the attached cash flows, calculate the NPV per hectare of Options A and B 
 (2036 = t0, undiscounted). Recommend an option for the 8,000 ha 2008 cohort.
 Then run sensitivities: (1) rubber price USD 1,400 and 1,900; (2) ELC renewed for 20 years
 so Option B continues at 1.8 t/ha to 2077. Present a decision table and a short board paragraph.
+Finally, explain the accounting under CIFRS for SMEs 3E if Option B is chosen: derecognition of
+old trees (17.27-17.30), rubberwood sale proceeds, new immature plantation cost (Section 17),
+replanting interest expensed (Section 25).
 ```
 
-**Answer key (base case):** NPV A ≈ **USD 5,116/ha**; NPV B ≈ **USD 4,547/ha**. Within the remaining ELC term, keeping the old trees adds about **USD 569/ha**, or about **USD 4.6m** across 8,000 ha. **Teaching point:** a renewal reasonably expected around 2050 reverses the decision. Tenure security is a value driver, and the board should open renewal talks before committing to replanting.
+**Answer key (base case):** NPV A ≈ **USD 5,116/ha**; NPV B ≈ **USD 4,547/ha**. Keeping the old trees adds about **USD 569/ha**, or about **USD 4.6m** across 8,000 ha. A renewal reasonably expected around 2050 reverses the decision.
 
 ---
 
@@ -223,19 +258,19 @@ so Option B continues at 1.8 t/ha to 2077. Present a decision table and a short 
 **Prompt to try**
 ```text
 Build three FY2027 scenarios for TLP using 2025 as the base (89,000 t, average price 1,682.5,
-cash cost 855/t incl. freight, fixed admin 6,500k, depreciation 11,177k, finance cost 4,961k):
-Downside: price -20%, volume -5% (disease: Pestalotiopsis leaf fall), wage +8%.
-Base: price -5%, volume flat, wage +4%.
-Upside: price +10%, volume +3%.
+cash cost 855/t incl. freight, fixed costs: admin 6,500k, depreciation 10,992k, finance cost
+4,410k, ELC rent 600k): Downside: price -20%, volume -5% (Pestalotiopsis leaf fall), wage +8%.
+Base: price -5%, volume flat, wage +4%. Upside: price +10%, volume +3%.
 Tapping labour = 410/t of the cash cost. Output PBT, PBT margin and cash cost per tonne.
-Then write 150 words of management commentary on key risks and mitigations.
+Then write 150 words of management commentary, including whether the downside is an impairment
+indicator under Section 27 (27.9) for the plantation cash-generating unit.
 ```
 
-**Answer key (PBT, USD m, check Claude's arithmetic)**
-* Downside: revenue 89,000 × 0.95 × 1,346 = 113.80; cash cost per tonne 855 + 32.8 = 887.8 → 75.06; PBT ≈ 113.80 − 75.06 − 22.64 ≈ **16.1** (margin ≈14%).
-* Base: revenue 142.26; cash cost 871.4/t → 77.55; PBT ≈ **42.1**.
-* Upside: revenue 91,670 t × 1,850.75 = 169.66; cash cost 855/t → 78.38; PBT ≈ **68.6**.
+**Answer key (PBT, USD m)**: fixed costs = 6,500 + 10,992 + 4,410 + 600 = 22,502k.
+* Downside: revenue 113.80; cash cost 887.8/t → 75.06; PBT ≈ **16.2** (≈14%).
+* Base: revenue 142.26; cash cost 871.4/t → 77.55; PBT ≈ **42.2**.
+* Upside: revenue 169.66; cash cost 78.38; PBT ≈ **68.8**.
 
-Fixed costs = 6,500 + 11,177 + 4,961 = 22,638k. Students should point out that fixed costs in absolute terms don't fall when volume does. That is operating leverage.
+**Section 27 point:** a sustained fall in the market price of output is an external indicator. If it is present, estimate the recoverable amount: the higher of fair value less costs to sell and value in use, with cash flows limited to the ELC term. A 2027 downside still yields positive PBT. Students should argue whether that is enough without a formal test.
 
-**Practice task:** Ask Claude for the rubber price at which PBT = 0 at 89,000 t. Answer: (855 × 89,000 + 22,638k) ÷ 89,000 ≈ **USD 1,109/t**. It matches Lesson 1.5.
+**Practice task:** Ask Claude for the breakeven price at 89,000 t. Answer: (855 × 89,000 + 22,502k) ÷ 89,000 ≈ **USD 1,108/t**. It matches Lesson 1.5.

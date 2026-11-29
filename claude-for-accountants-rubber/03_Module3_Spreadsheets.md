@@ -79,6 +79,8 @@ years 2015-2057 in columns. Inputs per row: cost, first tapping year, useful lif
 ELC expiry year 2057 (half year). Formula must: start depreciation in the first tapping year,
 stop at the earlier of life end and ELC expiry, use straight line over the CAPPED life.
 Add a replanted 2036 cohort (8,000 ha x USD 4,000) to prove the cap works.
+Framework: CIFRS for SMEs 3E Section 17 (useful life considers legal limits such as lease expiry;
+revenue-based depreciation is not permitted, 17.22).
 Give me the single formula for cell F5 that can be copied across and down.
 ```
 
@@ -88,29 +90,31 @@ where B = cost, C = first tapping year, E = 2057.
 
 **Check:** the row total must equal cost. Ask Claude to add a check column.
 
+**3E point:** Section 17.22 says a depreciation method based on revenue is **not appropriate**. A *units-of-production* method based on kg of latex tapped is still allowed, because it measures physical use, not revenue. Ask Claude to explain the difference and when TLP might prefer it.
+
 ---
 
-## Lesson 3.5 — Building the CIFRS 16 lease schedule
+## Lesson 3.5 — Building the ELC operating-lease schedule (Section 20)
 
 **Prompt to try**
 ```text
-Create an Excel lease schedule for TLP's ELC: start 1/1/2019, payments USD 600,000 each
-31 December 2019-2056, final USD 300,000 on 30/6/2057, rate 8%.
-Columns: Year, Opening, Interest, Payment, Closing. Opening 2019 = PV of all payments
-(give the formula using NPV or PV). Final-period interest uses (1.08^0.5 - 1).
-Closing balance at 30/6/2057 must be zero - add a check.
-Also give the ROU depreciation (straight line, 38.5 years) and the journal entries for 2026.
+TLP applies CIFRS for SMEs, Third Edition, and classifies its ELC as an operating lease (Section 20).
+Payments: USD 600,000 each 31 December 2019-2056, final USD 300,000 on 30/6/2057.
+Build in Excel: (1) a yearly schedule - payment, straight-line expense, accrual/prepayment at
+year end, remaining commitment; (2) the commitments table at any chosen reporting date with
+formulas for <=1 year, 1-5 years, >5 years (SUMIFS on the payment-year column);
+(3) the monthly journal and the 31 December payment journal for 2026.
+Extension: in a separate sheet, build the full CIFRS 16 schedule for comparison
+(PV at 8%, interest, payment, closing; final-period interest uses (1.08^0.5 - 1)) and show
+the difference in 2026 profit before tax.
 ```
 
 **Answer key**
-* Initial liability **7,112,821**. ROU depreciation **184,749** a year.
-* Journals for 2026:
-  * Dr Interest expense 546,915 / Cr Lease liability 546,915
-  * Dr Lease liability 600,000 / Cr Bank 600,000
-  * Dr Depreciation – ROU 184,749 / Cr Accumulated depreciation – ROU 184,749
-* Closing 31/12/2026: **6,783,358**.
-
----
+* Monthly: Dr 5500 ELC land rent 50,000 / Cr 2220 Accrued ELC rent 50,000.
+* 31 December 2026: Dr 2220 Accrued ELC rent 600,000 / Cr Bank 600,000. The year-end accrual balance is nil.
+* Commitments at 31/12/2026: ≤1 year 600k; 1–5 years 2,400k; >5 years 15,300k; total **18,300k**.
+* Commitment formula example: `=SUMIFS(Payments,Year,">"&RptYear,Year,"<="&RptYear+1)` for the 1-year bucket, and so on for the others.
+* **Comparison (CIFRS 16):** initial liability 7,112,821. 2026 interest 546,915 + ROU depreciation 184,749 = 731,664, compared with 600,000 rent under Section 20. **PBT is 131,664 lower under CIFRS 16 in 2026.** Over the full term the two models give the same total expense.
 
 ## Lesson 3.6 — Reconciliation checks: field → factory → sales
 

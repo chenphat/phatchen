@@ -41,7 +41,7 @@ Classify: not due / 1-30 / 31-60 / 61-90 / >90. Recommend the collection action 
 
 | Invoice | Customer | USD | Due | Days overdue | Action |
 |---|---|---|---|---|---|
-| INV-2607-055 | Phnom Penh Glove Factory | 148,200 | 27 Aug | **94** | Final reminder, stop supply, consider provision (CIFRS 9 ECL) |
+| INV-2607-055 | Phnom Penh Glove Factory | 148,200 | 27 Aug | **94** | Final reminder, stop supply; 94 days past due is objective evidence of impairment → assess individually under Section 11 (incurred-loss model, 11.21–11.26) |
 | INV-2608-031 | Hanoi Tyre Components | 865,500 | 4 Oct | **56** | Resolve the 2% moisture claim (≈USD 17,310) and ask for the undisputed 98% now |
 | INV-2609-014 | Strait Polymer (SG) | 1,240,000 | 12 Oct | **48** | Firm reminder plus statement of account |
 | INV-2610-021 | Strait Polymer (SG) | 1,310,000 | 24 Nov | **5** | Courtesy reminder |
@@ -51,12 +51,16 @@ Classify: not due / 1-30 / 31-60 / 61-90 / >90. Recommend the collection action 
 **Step 2: draft the email**
 ```text
 Draft an email to Hanoi Tyre Components about INV-2608-031 (USD 865,500, 56 days overdue).
-They claim a 2% moisture deduction. Our lab certificate shows moisture 0.6% (SVR 20 limit 0.8%).
+They claim a 2% moisture deduction. (Accounting note: under Section 23.26–23.31 a likely price
+concession is variable consideration - revenue is included only to the extent it is highly probable
+TLP will be entitled to it.) Our lab certificate shows moisture 0.6% (SVR 20 limit 0.8%).
 Purpose: propose a joint survey of retained samples, and request immediate payment of the
 undisputed amount (USD 848,190). Tone: firm but relationship-preserving. Max 180 words.
 ```
 
 **Check:** the undisputed amount is 865,500 × 98% = **848,190**. Check the moisture limits in the contract and the grade specification. Don't trust Claude's memory of standards.
+
+**Accounting follow-up (Section 23):** if TLP expects to concede part of the claim, reduce revenue (variable consideration and a refund liability), not bad-debt expense. If the debtor can't pay, that is an impairment under Section 11. Ask Claude to explain the difference and draft the journal for a 1% concession: Dr Revenue 8,655 / Cr Receivable 8,655.
 
 ---
 
@@ -101,7 +105,7 @@ tax positions beyond listing the documents.
 
 ## Lesson 4.5 — Communicating difficult news to the board and investors
 
-**Scenario:** After year-end the auditor proposes adjustments: (1) write off the 180 t July shortfall (USD 297k); (2) an ECL provision on the Phnom Penh Glove Factory debt (USD 148.2k); (3) a USD 3.06m derecognition loss for storm-damaged trees in the 2010 cohort.
+**Scenario:** After year-end the auditor proposes adjustments: (1) write off the 180 t July shortfall (USD 297k); (2) an impairment of the Phnom Penh Glove Factory receivable (USD 148.2k; Section 11 incurred loss: the debtor is insolvent and has stopped paying); (3) a USD 3.06m derecognition loss for storm-damaged trees in the 2010 cohort.
 
 **Prompt to try**
 ```text

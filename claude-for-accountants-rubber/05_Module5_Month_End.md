@@ -39,8 +39,8 @@ current GDT due dates). Output as a table I can paste into Excel.
 Calculate and draft journal entries (Dr/Cr, account codes from the attached TB) for TLP's
 November 2026 month-end: tapping-wage accrual for 5 unpaid days incl. employer NSSF 5.4%;
 fertiliser GRNI; revenue cut-off for the FOB shipment loaded 29 Nov; monthly depreciation
-(bearer plants 8,592,000/12, factory 2,400,000/12, ROU 184,749/12); lease interest 546,915/12.
-Show workings and state the CIFRS basis for each.
+(bearer plants 8,592,000/12, factory 2,400,000/12); ELC land rent accrual (Section 20 operating lease,
+600,000/12). Show workings and cite the CIFRS for SMEs, Third Edition Section for each.
 ```
 
 **Answer key**
@@ -49,15 +49,16 @@ Show workings and state the CIFRS basis for each.
 |---|---|---|---|---|
 | Tapping accrual | 9,600,000 kg × 5/30 × 0.45 = 720,000 + NSSF 5.4% 38,880 | 5100 Tapping labour | 2200 Accrued wages / 2210 NSSF | **758,880** |
 | Fertiliser GRNI | 420 × 520 | 1310 Stores | 2100 Payables (GRNI) | **218,400** |
-| FOB revenue cut-off | Control passes on loading (CIFRS 15) → 750 × 1,700 | 1200 Receivables | 4100 Revenue | **1,275,000** |
+| FOB revenue cut-off | Single promise satisfied at a point in time; control passes on loading under FOB (Section 23.57–23.59) → 750 × 1,700 | 1200 Receivables | 4100 Revenue | **1,275,000** |
 | Depreciation – bearer plants | 8,592,000 ÷ 12 | 5400 | 1510 | **716,000** |
 | Depreciation – factory | 2,400,000 ÷ 12 | 5400 | 1610 | **200,000** |
-| Depreciation – ROU | 184,749 ÷ 12 | 5400 | 1710 | **15,396** |
-| Lease interest | 546,915 ÷ 12 | 7100 | 2400 | **45,576** |
+| ELC land rent (operating lease, Section 20) | 600,000 ÷ 12 | 5500 | 2220 | **50,000** |
 
 Also relieve the cost of the 750 t from inventory (1300) to cost of sales. Students should notice that Claude may forget this and prompt for it.
 
-**Check:** the TB shows ROU accumulated depreciation already includes October. Make sure Claude doesn't double-count earlier months.
+**Check:** the TB already holds Jan–Oct rent (500,000) in 2220, so November brings it to 550,000. Make sure Claude doesn't book a lease liability or ROU asset (IFRS 16 habit) or double-count earlier months.
+
+**Extension (Section 28):** seniority indemnity under the Labour Law (current-year portion paid in instalments) is a short-term employee benefit, so accrue it monthly. NSSF contributions are defined contribution (28.13). **VERIFY** current Prakas rates before computing.
 
 ---
 
@@ -66,11 +67,11 @@ Also relieve the cost of the 750 t from inventory (1300) to cost of sales. Stude
 **Reconciliations every month:**
 1. **Bank:** ABA USD, Canadia KHR (revalue at month-end rate), fixed deposit (accrue interest).
 2. **Receivables:** sub-ledger to TB 1200 (USD 5,873,700 ties ✔) and the AR ageing.
-3. **Rubber inventory:** physical count against book stock from `Rubber_Flow_2026`, valued at the lower of cost and NRV (CIAS 2).
+3. **Rubber inventory:** physical count against book stock from `Rubber_Flow_2026`, valued at the lower of cost and estimated selling price less costs to complete and sell (Section 13). Cost starts from the Section 34 harvest value of latex.
 4. **Rubber flow:** field → factory → production → sales (Lesson 3.6).
 5. **Payroll:** kg paid against weighbridge DRC per block (Lesson 2.5).
 6. **Tax and NSSF:** GL balances against filed returns and payments.
-7. **Lease:** lease liability against the schedule (6,836,442 + interest accrued to date).
+7. **ELC rent:** accrued rent (2220) = USD 50,000 × months elapsed; agree to the operating-lease schedule and the commitments note.
 
 **Prompt to try**
 ```text
@@ -103,7 +104,7 @@ impairment indicator review, ELC fee payment, audit PBC tracker.
 ### Capstone assignment (individual, 3 hours)
 
 Using the workbook and Claude, prepare TLP's **November 2026 close pack**:
-1. Adjusted TB after the Lesson 5.2 entries. Check: unadjusted PBT 45.756m + revenue 1.275m − tapping accrual 0.759m − depreciation and interest 0.977m = **≈ USD 45.30m**, *before* cost of sales on the 750 t shipment. Students must estimate that cost from the inventory cost per tonne and state their assumption.
+1. Adjusted TB after the Lesson 5.2 entries. Check: unadjusted PBT 45.41m + revenue 1.275m − tapping accrual 0.759m − depreciation 0.916m − ELC rent 0.05m = **≈ USD 44.96m**, *before* cost of sales on the 750 t shipment. Students must estimate that cost from the inventory cost per tonne and state their assumption.
 2. Management report (Lesson 2.1 format) with variance commentary.
 3. Reconciliation summary, including the July rubber-flow exception.
 4. AR collection emails for the two oldest debts.
@@ -113,7 +114,7 @@ Using the workbook and Claude, prepare TLP's **November 2026 close pack**:
 
 | Criterion | Weight |
 |---|---|
-| Technical accuracy (CIFRS, journals, calculations) | 35% |
+| Technical accuracy (CIFRS for SMEs 3E, journals, calculations) | 35% |
 | Verification and professional scepticism (use log) | 30% |
 | Quality of communication (report, emails) | 20% |
 | Data protection and ethical use | 15% |

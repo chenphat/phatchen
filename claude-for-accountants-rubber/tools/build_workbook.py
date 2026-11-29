@@ -42,11 +42,15 @@ facts = [
  ("Planting phases", "2008-2014 (see Planting_Cohorts)"),
  ("Immature period", "Tapping opens 1 January of planting year + 7"),
  ("Productive life of bearer plants", "25 years from start of tapping, limited to ELC expiry unless renewal is reasonably certain"),
- ("Framework", "CIFRS (full IFRS as adopted in Cambodia): CIAS 16 bearer plants, CIAS 41 produce, CIFRS 16 leases"),
+ ("Framework", "CIFRS for SMEs, Third Edition (IFRS for SMEs Accounting Standard, Feb 2025): Section 17 bearer plants, Section 34 produce, Section 20 leases, Section 23 revenue"),
+ ("Eligibility", "Private company, no public accountability (Section 1) - VERIFY against current ACAR requirements on who must use full CIFRS"),
+ ("Transition route", "Applied CIFRS for SMEs (2015 edition) to FY2024; early application of the third edition from 1 Jan 2025 (para A1, disclosed); comparatives 2024 restated under Appendix A"),
+ ("Borrowing costs", "Expensed as incurred (Section 25) - none capitalised in bearer plants"),
  ("Functional / presentation currency", "USD; tax filings also in KHR (training rate KHR 4,100 = USD 1)"),
  ("Financial year", "1 January - 31 December"),
  ("Tax on Profit rate", "20% (verify incentives/QIP status with current GDT rules)"),
- ("Incremental borrowing rate for ELC lease", "8% per year"),
+ ("ELC lease classification", "Operating lease (Section 20): title stays with the State, payments far below land fair value - judgement, see Lesson 1.7"),
+ ("Comparison only: IBR if full CIFRS 16 applied", "8% per year"),
  ("Bank term loan", "Balance USD 60.0m at 31/12/2025; 7% interest; USD 6m repaid each year"),
  ("Tappers", "approx. 8,900 tappers; ~7 ha per tapper; piece rate USD 0.45 per kg DRC"),
  ("NSSF (employer, training assumption)", "Occupational risk 0.8%, health care 2.6%, pension 2.0% of insurable wage"),
@@ -84,8 +88,11 @@ for t, p in pays:
     lease_rows.append([t, round(bal, 2), round(interest, 2), p, round(close, 2)])
     if t in (2024, 2025, 2026): keys[f"lease_{t}"] = dict(open=bal, interest=interest, close=close)
     bal = close
-sheet("Lease_IFRS16", ["Year", "Opening liability", "Interest 8%", "Payment 31 Dec", "Closing liability"], lease_rows,
-      note=f"Transition 1 Jan 2019 (modified retrospective, ROU = liability). Initial liability = {pv:,.2f}. ROU depreciation = {rou_dep:,.2f} per year over 38.5 years.")
+sheet("Compare_CIFRS16_Lease", ["Year", "Opening liability", "Interest 8%", "Payment 31 Dec", "Closing liability"], lease_rows,
+      note=f"COMPARISON ONLY - what full CIFRS 16 would give (not used under CIFRS for SMEs). Transition 1 Jan 2019 (modified retrospective, ROU = liability). Initial liability = {pv:,.2f}. ROU depreciation = {rou_dep:,.2f} per year over 38.5 years.")
+op_rows = [[t, p, p, (sum(q for u, q in pays if u > t))] for t, p in pays if t >= 2019]
+sheet("ELC_Operating_Lease", ["Year", "Payment 31 Dec (USD)", "Expense - straight line (USD)", "Remaining commitment after payment (USD)"], op_rows,
+      note="CIFRS for SMEs Section 20: operating lease. Expense recognised on a straight-line basis (USD 50,000 per month); no asset or liability except accruals/prepayments.")
 keys["lease_initial"] = pv; keys["rou_dep"] = rou_dep
 keys["rou_nbv_2025"] = pv - rou_dep * 7; keys["rou_nbv_2024"] = pv - rou_dep * 6
 
@@ -119,17 +126,16 @@ sheet("Cost_Per_Tonne", ["Cost element (USD per tonne sold)", "2024", "2025", "B
 def fs(y):
     v = vol[y]; c = cpt[y]
     cash_cos = v * (c["tapping"] + c["upkeep"] + c["processing"] + c["field_oh"])
-    dep_bp = tot_dep; dep_fac = 2_400_000; dep_rou = rou_dep
-    cos = cash_cos + dep_bp + dep_fac + dep_rou
+    dep_bp = tot_dep; dep_fac = 2_400_000; land_rent = 600_000
+    cos = cash_cos + land_rent + dep_bp + dep_fac
     gp = rev[y] - cos
     selling = v * c["freight"]; admin = 6_200_000 if y == 2024 else 6_500_000
     loan_open = 72_000_000 if y == 2024 else 66_000_000
     loan_int = (loan_open - 3_000_000) * 0.07  # average balance
-    lease_int = keys[f"lease_{y}"]["interest"]
-    pbt = gp - selling - admin - loan_int - lease_int
+    pbt = gp - selling - admin - loan_int
     tax = pbt * 0.20
-    return dict(revenue=rev[y], cash_cos=cash_cos, dep_bp=dep_bp, dep_fac=dep_fac, dep_rou=dep_rou, cos=cos, gp=gp,
-                selling=selling, admin=admin, loan_int=loan_int, lease_int=lease_int, pbt=pbt, tax=tax, pat=pbt - tax)
+    return dict(revenue=rev[y], cash_cos=cash_cos, dep_bp=dep_bp, dep_fac=dep_fac, land_rent=land_rent, cos=cos, gp=gp,
+                selling=selling, admin=admin, loan_int=loan_int, pbt=pbt, tax=tax, pat=pbt - tax)
 F = {y: fs(y) for y in (2024, 2025)}
 keys["fs"] = F
 k = lambda x: round(x / 1000)
@@ -137,12 +143,11 @@ is_rows = [["Revenue", k(F[2024]["revenue"]), k(F[2025]["revenue"])],
            ["Cost of sales - cash production cost", -k(F[2024]["cash_cos"]), -k(F[2025]["cash_cos"])],
            ["Cost of sales - depreciation bearer plants", -k(F[2024]["dep_bp"]), -k(F[2025]["dep_bp"])],
            ["Cost of sales - depreciation factory & equipment", -k(F[2024]["dep_fac"]), -k(F[2025]["dep_fac"])],
-           ["Cost of sales - depreciation ROU (ELC land)", -k(F[2024]["dep_rou"]), -k(F[2025]["dep_rou"])],
+           ["Cost of sales - ELC land rent (operating lease, Section 20)", -k(F[2024]["land_rent"]), -k(F[2025]["land_rent"])],
            ["Gross profit", k(F[2024]["gp"]), k(F[2025]["gp"])],
            ["Selling & freight expenses", -k(F[2024]["selling"]), -k(F[2025]["selling"])],
            ["Administrative expenses", -k(F[2024]["admin"]), -k(F[2025]["admin"])],
            ["Finance cost - bank loan", -k(F[2024]["loan_int"]), -k(F[2025]["loan_int"])],
-           ["Finance cost - ELC lease liability", -k(F[2024]["lease_int"]), -k(F[2025]["lease_int"])],
            ["Profit before tax", k(F[2024]["pbt"]), k(F[2025]["pbt"])],
            ["Tax on profit (20%)", -k(F[2024]["tax"]), -k(F[2025]["tax"])],
            ["Profit for the year", k(F[2024]["pat"]), k(F[2025]["pat"])]]
@@ -151,28 +156,24 @@ bs = {}
 for y in (2024, 2025):
     bp_nbv = tot_nbv + (tot_dep if y == 2024 else 0)
     fac = 31_000_000 if y == 2024 else 28_600_000 + 1_800_000  # capex 1.8m in 2025 partly
-    rou = keys[f"rou_nbv_{y}"]
     inv = 9_800_000 if y == 2024 else 11_900_000
     ar = 14_200_000 if y == 2024 else 18_600_000
     loan = 66_000_000 if y == 2024 else 60_000_000
-    leasel = keys[f"lease_{y}"]["close"]
     ap = 7_400_000 if y == 2024 else 8_300_000
     taxp = 2_100_000 if y == 2024 else 3_000_000
-    noncash = bp_nbv + fac + rou + inv + ar
-    bs[y] = dict(bp=bp_nbv, fac=fac, rou=rou, inv=inv, ar=ar, loan=loan, lease=leasel, ap=ap, taxp=taxp)
+    bs[y] = dict(bp=bp_nbv, fac=fac, inv=inv, ar=ar, loan=loan, ap=ap, taxp=taxp)
 # equity: share capital 100m; retained earnings derived; cash derived as plug from retained earnings roll
 share = 100_000_000
 re24 = 50_000_000.0
 re25 = re24 + F[2025]["pat"] - 25_000_000  # dividend 25m in 2025
 for y, re_ in ((2024, re24), (2025, re25)):
     b = bs[y]
-    liab_eq = share + re_ + b["loan"] + b["lease"] + b["ap"] + b["taxp"]
-    b["cash"] = liab_eq - (b["bp"] + b["fac"] + b["rou"] + b["inv"] + b["ar"])
+    liab_eq = share + re_ + b["loan"] + b["ap"] + b["taxp"]
+    b["cash"] = liab_eq - (b["bp"] + b["fac"] + b["inv"] + b["ar"])
     b["re"] = re_; b["share"] = share
 keys["bs"] = bs
-bs_rows = [["Bearer plants (rubber trees) - CIAS 16", k(bs[2024]["bp"]), k(bs[2025]["bp"])],
+bs_rows = [["Bearer plants (rubber trees) - Section 17", k(bs[2024]["bp"]), k(bs[2025]["bp"])],
            ["Factory, equipment & infrastructure", k(bs[2024]["fac"]), k(bs[2025]["fac"])],
-           ["Right-of-use asset - ELC land", k(bs[2024]["rou"]), k(bs[2025]["rou"])],
            ["Inventories (rubber & stores)", k(bs[2024]["inv"]), k(bs[2025]["inv"])],
            ["Trade receivables", k(bs[2024]["ar"]), k(bs[2025]["ar"])],
            ["Cash and bank", k(bs[2024]["cash"]), k(bs[2025]["cash"])],
@@ -180,7 +181,6 @@ bs_rows = [["Bearer plants (rubber trees) - CIAS 16", k(bs[2024]["bp"]), k(bs[20
            ["Share capital", k(share), k(share)],
            ["Retained earnings", k(re24), k(re25)],
            ["Bank term loan", k(bs[2024]["loan"]), k(bs[2025]["loan"])],
-           ["Lease liability - ELC", k(bs[2024]["lease"]), k(bs[2025]["lease"])],
            ["Trade & other payables", k(bs[2024]["ap"]), k(bs[2025]["ap"])],
            ["Tax payable", k(bs[2024]["taxp"]), k(bs[2025]["taxp"])],
            ["TOTAL EQUITY & LIABILITIES", None, None]]
@@ -191,10 +191,10 @@ ws.cell(start, 1, "Statement of financial position (USD '000)").font = Font(bold
 ws.cell(start, 2, "31/12/2024").font = Font(bold=True); ws.cell(start, 3, "31/12/2025").font = Font(bold=True)
 for i, row in enumerate(bs_rows, start + 1):
     for c, v in enumerate(row, 1): ws.cell(i, c, v)
-ta = start + 7; te = start + 14
+ta = start + 6; te = start + 12
 for col in "BC":
-    ws[f"{col}{ta}"] = f"=SUM({col}{start+1}:{col}{start+6})"
-    ws[f"{col}{te}"] = f"=SUM({col}{start+8}:{col}{start+13})"
+    ws[f"{col}{ta}"] = f"=SUM({col}{start+1}:{col}{start+5})"
+    ws[f"{col}{te}"] = f"=SUM({col}{start+7}:{col}{start+11})"
 
 # ---------------- 7. Block yield ----------------
 clones = ["RRIM 600", "PB 260", "GT 1", "RRIC 121"]
@@ -292,22 +292,22 @@ sheet("AR_Ageing_Nov26", ["Customer", "Invoice", "Invoice date", "Credit days", 
       note="Ageing at 29 Nov 2026 for Lesson 4.2. Calculate days overdue = 29/11/2026 - (invoice date + credit days).")
 
 # ---------------- 13. TB Nov 2026 ----------------
-tb = [("1100", "Cash - ABA USD", 34_920_000, 0), ("1120", "Fixed deposit - 6 months", 30_000_000, 0), ("1110", "Cash - Canadia KHR (USD eq.)", 310_000, 0),
+tb = [("1100", "Cash - ABA USD", 34_004_700, 0), ("1120", "Fixed deposit - 6 months", 30_000_000, 0), ("1110", "Cash - Canadia KHR (USD eq.)", 310_000, 0),
       ("1200", "Trade receivables", 5_873_700, 0), ("1300", "Inventory - processed rubber", 9_150_000, 0),
       ("1310", "Inventory - fertiliser & stores", 1_960_000, 0), ("1400", "Prepaid Tax on Profit (1% monthly)", 1_520_000, 0),
       ("1500", "Bearer plants - cost", 214_800_000, 0), ("1510", "Bearer plants - accumulated depreciation", 0, 78_200_000),
       ("1600", "Factory & equipment - cost", 52_000_000, 0), ("1610", "Factory - accumulated depreciation", 0, 25_400_000),
-      ("1700", "ROU asset - ELC land", keys["lease_initial"].__round__(), 0), ("1710", "ROU - accumulated depreciation", 0, round(keys["rou_dep"] * 7 + keys["rou_dep"] * 10 / 12)),
+      
       ("2100", "Trade payables", 0, 4_980_000), ("2200", "Accrued tapping wages", 0, 0), ("2210", "NSSF payable", 0, 212_000),
-      ("2300", "Bank term loan", 0, 54_000_000), ("2400", "Lease liability - ELC", 0, round(keys["lease_2025"]["close"])),
+      ("2300", "Bank term loan", 0, 54_000_000), ("2220", "Accrued ELC land rent", 0, 500_000),
       ("3100", "Share capital", 0, 100_000_000), ("3300", "Dividends paid 2026", 25_000_000, 0), ("4100", "Revenue - rubber sales", 0, 131_400_000),
       ("5100", "Tapping labour", 33_600_000, 0), ("5200", "Field upkeep & fertiliser", 17_400_000, 0),
-      ("5300", "Processing costs", 9_300_000, 0), ("5400", "Depreciation (all, Jan-Oct posted)", 9_314_000, 0),
+      ("5300", "Processing costs", 9_300_000, 0), ("5400", "Depreciation (all, Jan-Oct posted)", 9_160_000, 0), ("5500", "ELC land rent - operating lease (Jan-Oct)", 500_000, 0),
       ("6100", "Selling & freight", 3_650_000, 0), ("6200", "Administrative expenses", 5_480_000, 0), ("7100", "Finance costs", 6_900_000, 0)]
 dr = sum(t[2] for t in tb); cr = sum(t[3] for t in tb)
 tb.append(("3200", "Retained earnings b/f (balancing)", 0, dr - cr) if dr > cr else ("3200", "Retained earnings b/f (balancing)", cr - dr, 0))
 sheet("Trial_Balance_Nov26", ["Account", "Description", "Debit USD", "Credit USD"], [list(t) for t in tb], {2: 44},
-      note="Unadjusted TB at 30 Nov 2026 (pre-close): November depreciation, lease interest and tapping-wage accrual NOT yet posted. Used in Modules 2 and 5.")
+      note="Unadjusted TB at 30 Nov 2026 (pre-close): November depreciation, ELC rent accrual and tapping-wage accrual NOT yet posted. Used in Modules 2 and 5.")
 
 # ---------------- 14. Month-end checklist template ----------------
 chk = [["WD-2", "Cut-off memo to estates & factory", "Chief Accountant", "", ""],
@@ -316,14 +316,28 @@ chk = [["WD-2", "Cut-off memo to estates & factory", "Chief Accountant", "", ""]
        ["WD1", "Bank reconciliations (USD & KHR accounts)", "AP/Treasury", "", ""],
        ["WD2", "Rubber stock count & rubber flow reconciliation", "Factory accountant", "", ""],
        ["WD2", "Shipments in transit / Incoterms cut-off (FOB vs CIF)", "Sales accountant", "", ""],
-       ["WD3", "Depreciation: bearer plants by cohort, factory, ROU", "GL accountant", "", ""],
-       ["WD3", "Lease interest accrual (ELC)", "GL accountant", "", ""],
+       ["WD3", "Depreciation: bearer plants by cohort (Section 17), factory", "GL accountant", "", ""],
+       ["WD3", "Seniority indemnity accrual & NSSF (Section 28) - VERIFY current Prakas", "Payroll", "", ""],
+       ["WD3", "ELC land rent accrual USD 50,000 (Section 20 operating lease)", "GL accountant", "", ""],
        ["WD3", "Accruals: fertiliser received not invoiced, utilities, fuel", "AP", "", ""],
        ["WD4", "Tax: 1% Prepayment of ToP, salary tax, WHT, NSSF, VAT return", "Tax accountant", "", ""],
        ["WD5", "Management report & variance commentary", "Finance Manager", "", ""],
        ["WD5", "Review & sign-off", "CFO", "", ""]]
 sheet("Month_End_Checklist", ["Day", "Task", "Owner", "Done (Y/N)", "Evidence / file ref"], chk, {2: 60, 5: 30})
 
+# ---------------- 15. A49 bearer plant deemed cost exercise ----------------
+fv_total = 175_000_000  # illustrative Level 3 fair value at 1 Jan 2024
+ca_total = sum(c[1]*c[2] - c[1]*c[2]/25*(2023-(c[0]+7)+1) for c in cohorts)
+rows = []; dep_new = 0
+for y, ha, cph in cohorts:
+    cost = ha*cph; ca = cost - cost/25*(2023-(y+7)+1); rem = 25 - (2023-(y+7)+1)
+    deemed = fv_total * ca / ca_total; d = deemed/rem; dep_new += d
+    rows.append([y, ha, round(ca), rem, round(deemed), round(d)])
+rows.append(["TOTAL", 62000, round(ca_total), None, fv_total, round(dep_new)])
+sheet("A49_Deemed_Cost", ["Planting year", "Ha", "Carrying amount 1/1/2024 (cost model)", "Remaining life (yrs)", "Deemed cost = fair value 1/1/2024 (allocated)", "Restated annual depreciation"], rows,
+      note="Exercise only (TLP base case does NOT elect A49). Illustrative fair value USD 175m (Level 3, income approach) at the beginning of the earliest period presented.")
+keys["a49"] = dict(ca=ca_total, fv=fv_total, diff=fv_total-ca_total, dtl=(fv_total-ca_total)*0.2, re=(fv_total-ca_total)*0.8, dep_new=dep_new)
+keys["sec35_lease"] = dict(liab_2024_open=keys["lease_2024"]["open"], rou_2024_open=pv - rou_dep*5)
 del wb["Sheet"]
 wb.save(OUT)
 json.dump(keys, open(OUT.replace(".xlsx", "_keys.json"), "w"), indent=1, default=float)
