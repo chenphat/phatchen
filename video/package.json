@@ -7,7 +7,9 @@
     "tts": "node scripts/tts.mjs",
     "studio": "remotion studio src/Root.tsx",
     "render": "remotion render src/Root.tsx ShortKH out/short-kh.mp4 --codec h264 --crf 18",
-    "still": "remotion still src/Root.tsx ShortKH"
+    "still": "remotion still src/Root.tsx ShortKH",
+    "tts:cifrs": "node scripts/tts-cifrs.mjs",
+    "render:cifrs": "remotion render src/Root.tsx CifrsPromo out/cifrs-promo.mp4 --codec h264 --crf 20"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,152 @@
+{
+  "hook-0": {
+    "file": "cifrs/hook-0.mp3",
+    "speech": 2.688,
+    "frames": 92
+  },
+  "pains-0": {
+    "file": "cifrs/pains-0.mp3",
+    "speech": 10.008,
+    "frames": 311
+  },
+  "pains-1": {
+    "file": "cifrs/pains-1.mp3",
+    "speech": 11.376,
+    "frames": 352
+  },
+  "pains-2": {
+    "file": "cifrs/pains-2.mp3",
+    "speech": 12.36,
+    "frames": 382
+  },
+  "insight-0": {
+    "file": "cifrs/insight-0.mp3",
+    "speech": 3.768,
+    "frames": 124
+  },
+  "insight-1": {
+    "file": "cifrs/insight-1.mp3",
+    "speech": 8.424,
+    "frames": 264
+  },
+  "expert-0": {
+    "file": "cifrs/expert-0.mp3",
+    "speech": 10.56,
+    "frames": 328
+  },
+  "expert-1": {
+    "file": "cifrs/expert-1.mp3",
+    "speech": 8.424,
+    "frames": 264
+  },
+  "needs-0": {
+    "file": "cifrs/needs-0.mp3",
+    "speech": 8.928,
+    "frames": 279
+  },
+  "trust-0": {
+    "file": "cifrs/trust-0.mp3",
+    "speech": 8.28,
+    "frames": 259
+  },
+  "trust-1": {
+    "file": "cifrs/trust-1.mp3",
+    "speech": 3.696,
+    "frames": 122
+  },
+  "course-0": {
+    "file": "cifrs/course-0.mp3",
+    "speech": 9.144,
+    "frames": 285
+  },
+  "method-0": {
+    "file": "cifrs/method-0.mp3",
+    "speech": 4.704,
+    "frames": 152
+  },
+  "method-1": {
+    "file": "cifrs/method-1.mp3",
+    "speech": 4.392,
+    "frames": 143
+  },
+  "example-0": {
+    "file": "cifrs/example-0.mp3",
+    "speech": 5.448,
+    "frames": 174
+  },
+  "example-1": {
+    "file": "cifrs/example-1.mp3",
+    "speech": 4.056,
+    "frames": 133
+  },
+  "steps-0": {
+    "file": "cifrs/steps-0.mp3",
+    "speech": 10.848,
+    "frames": 336
+  },
+  "transition-0": {
+    "file": "cifrs/transition-0.mp3",
+    "speech": 14.28,
+    "frames": 439
+  },
+  "acar-0": {
+    "file": "cifrs/acar-0.mp3",
+    "speech": 9.96,
+    "frames": 310
+  },
+  "outcomes-0": {
+    "file": "cifrs/outcomes-0.mp3",
+    "speech": 4.392,
+    "frames": 143
+  },
+  "outcomes-1": {
+    "file": "cifrs/outcomes-1.mp3",
+    "speech": 7.848,
+    "frames": 246
+  },
+  "outcomes-2": {
+    "file": "cifrs/outcomes-2.mp3",
+    "speech": 9.192,
+    "frames": 287
+  },
+  "outcomes-3": {
+    "file": "cifrs/outcomes-3.mp3",
+    "speech": 10.848,
+    "frames": 336
+  },
+  "outcomes-4": {
+    "file": "cifrs/outcomes-4.mp3",
+    "speech": 10.248,
+    "frames": 318
+  },
+  "audience-0": {
+    "file": "cifrs/audience-0.mp3",
+    "speech": 11.04,
+    "frames": 342
+  },
+  "message-0": {
+    "file": "cifrs/message-0.mp3",
+    "speech": 2.568,
+    "frames": 88
+  },
+  "message-1": {
+    "file": "cifrs/message-1.mp3",
+    "speech": 4.44,
+    "frames": 144
+  },
+  "message-2": {
+    "file": "cifrs/message-2.mp3",
+    "speech": 7.368,
+    "frames": 232
+  },
+  "quote-0": {
+    "file": "cifrs/quote-0.mp3",
+    "speech": 9.12,
+    "frames": 285
+  },
+  "cta-0": {
+    "file": "cifrs/cta-0.mp3",
+    "speech": 4.392,
+    "frames": 143
+  }
+}

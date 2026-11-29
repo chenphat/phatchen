@@ -28,3 +28,16 @@ Remotion + GSAP · 1080×1920 · 30fps · សំឡេងនិយាយខ្�
 - ប្រើ `Stage` (div ដែល forward ref) ជំនួស `AbsoluteFill` ជា scope របស់ GSAP។
 - អក្សរខ្មែរ៖ Moul (ចំណងជើង) + Noto Sans Khmer (អត្ថបទ) ពី `@fontsource` រង់ចាំ font load មុន render។
 - Chrome មិនកាត់បន្ទាត់ខ្មែរតាមពាក្យទេ — រក្សាឃ្លាឲ្យខ្លី ឬប្រើ `whiteSpace: nowrap`។
+
+---
+
+# វីដេអូផ្សព្វផ្សាយ CIFRS for SMEs កំណែទី៣ (Composition `CifrsPromo`)
+
+9:16 · ~៤ នាទី · សំឡេងខ្មែរអានស្គ្រីបពេញ · លទ្ធផល `renders/cifrs-promo.mp4`
+
+- ស្គ្រីប និងអត្ថបទលើអេក្រង់ទាំងអស់៖ `src/cifrs/script.json` (scene នីមួយៗ = `clips` សំឡេង + ធាតុដែលលេចឡើង)
+- ធាតុនីមួយៗមាន `clip` និង `cue` (ពាក្យក្នុងសំឡេង) ដើម្បីឲ្យលេចឡើងពេលសំឡេងនិយាយដល់ពាក្យនោះ
+- ប្រភេទឈុត៖ `hook`, `cards`, `statement`, `course`, `table`, `example`, `steps`, `chips`, `cta` (`src/cifrs/scenes.tsx`)
+- `npm run tts:cifrs` (ឬ `node scripts/tts-cifrs.mjs <scene-id>` ដើម្បីបង្កើតឡើងវិញតែឈុតមួយ) → `npm run studio` → `npm run render:cifrs`
+- ប្តូរសំឡេង៖ `"voice": "km-KH-PisethNeural"` (ប្រុស) ឬ `km-KH-SreymomNeural` (ស្រី); ល្បឿន `"rate"`
+- បំពេញលេខទំនាក់ទំនងក្នុង `cta.contact` (ទុកទទេ = មិនបង្ហាញ)

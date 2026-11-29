@@ -1,9 +1,5 @@
-import "@fontsource/moul/400.css";
-import "@fontsource/noto-sans-khmer/600.css";
-import "@fontsource/noto-sans-khmer/700.css";
-import "@fontsource/noto-sans-khmer/800.css";
-import { useEffect, useState } from "react";
-import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
+import { useKhmerFonts } from "./fonts";
 import content from "./content.json";
 import timeline from "./timeline.json";
 import { Background } from "./Background";
@@ -28,21 +24,8 @@ export const SCENES = [
 
 export const TOTAL_FRAMES = SCENES.reduce((a, s) => a + s.frames, 0);
 
-/** Wait for Khmer webfonts before any frame is captured. */
-const useFonts = () => {
-  const [handle] = useState(() => delayRender("Loading Khmer fonts"));
-  useEffect(() => {
-    Promise.all([
-      document.fonts.load("104px Moul", "គណនេយ្យ"),
-      document.fonts.load("800 40px 'Noto Sans Khmer'", "គណនេយ្យ"),
-      document.fonts.load("700 40px 'Noto Sans Khmer'", "គណនេយ្យ"),
-      document.fonts.load("600 40px 'Noto Sans Khmer'", "គណនេយ្យ"),
-    ]).then(() => document.fonts.ready).then(() => continueRender(handle));
-  }, [handle]);
-};
-
 export const Video: React.FC = () => {
-  useFonts();
+  useKhmerFonts();
   let from = 0;
   return (
     <AbsoluteFill style={{ backgroundColor: "#0A0E1F" }}>
