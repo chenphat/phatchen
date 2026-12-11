@@ -1,0 +1,23 @@
+{
+  "skill_name": "isa-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We're a 12-person audit firm in Phnom Penh with 2 partners. ACAR inspection is coming next quarter and we never really documented ISQM 1. Can you draft our quality risk register and the annual evaluation memo template? We audit a few MFIs and mostly SMEs.",
+      "expected_output": "A scalable ISQM 1 risk register covering all 8 components with Cambodian-specific risks (MFI = PIE, NBC, AML, staff turnover), specified responses incl. annual independence confirmations and EQR for MFI audits, outsourced monitoring option, and an ISQM 1.53-54 annual evaluation template with the three possible conclusions.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our audit client is a licensed MFI in Cambodia. The CFO wants our firm to also prepare their monthly bookkeeping and do the tax provision calculation for the financial statements, and the fee would push them to about 17% of our total revenue for the second year in a row. Can we accept? Please write an independence memo.",
+      "expected_output": "Identifies MFI as PIE; bookkeeping and tax calculations for FS prohibited for PIE (self-review); fee dependency >15% for 2 consecutive years triggers disclosure to TCWG and pre-/post-issuance review; recommends declining NAS; structured independence memo citing IESBA Code sections and Cambodian overlay.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I'm auditing a garment exporter's FY ending 31 December 2026 (period 1 Jan-31 Dec 2026). Parent company in Hong Kong provides support, and they lost a major buyer. Which version of ISA 570 applies and what going concern procedures and reporting should I plan?",
+      "expected_output": "Correctly states ISA 570 (Revised 2024) is effective for periods beginning on/after 15 Dec 2026 so extant ISA 570 applies to this period (early adoption possible); lists procedures incl. evaluation of parent support letter and parent's ability, cash flow forecasts, covenants; reporting outcomes (MURGC, modifications); flags items to verify.",
+      "files": []
+    }
+  ]
+}
