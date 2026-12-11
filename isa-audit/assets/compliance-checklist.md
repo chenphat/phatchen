@@ -33,7 +33,7 @@ Use it as an inspection-readiness tool or for a file review. Columns: **Ref | Re
 | B3 | Signed engagement letter covering the ISA 210 terms, in Khmer/English as required | | | |
 | B4 | Standards versions applied are identified for the period (planning memo) | | | |
 | B5 | Overall strategy and audit plan. Materiality, PM and trivial threshold with a rationale (ISA 300, 320, 450) | | | |
-| B6 | Team discussion, including fraud (ISA 315.17; ISA 240.16) | | | |
+| B6 | Team discussion, including fraud (ISA 315.18; ISA 240.15) | | | |
 | B7 | Understanding of internal control components and IT/ITGCs. Design and implementation of relevant controls evaluated (ISA 315.21–26) | | | |
 | B8 | RMM at the FS and assertion levels. Inherent risk factors and the spectrum applied. Significant risks identified. Stand-back (ISA 315.28–37) | | | |
 | B9 | Fraud: revenue presumption addressed. Management override responses (JE testing, estimates bias, unusual transactions) (ISA 240) | | | |
