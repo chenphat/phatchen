@@ -33,6 +33,7 @@ Classify the request, then load only the references you need:
 | **Engagement work** | Acceptance, planning, risk assessment, materiality, responses, specific areas, completion, reporting | `references/engagement-workflow.md` |
 | **Cambodian requirements** | Who must be audited, licensing, filing, sector regulators, Khmer language, AML reporting, CIFRS | `references/cambodia-regulatory.md` |
 | **Checklists and templates** | Compliance checklists, file review, inspection readiness | `assets/compliance-checklist.md` |
+| **Risk assessment (ISA 315)** | "Perform risk assessment procedures", planning memo, risk register, walkthroughs, team discussion | `assets/isa315-risk-assessment-example.md` (a fully worked WP on a fictional Cambodian client: follow its structure, and replace its facts with the user's client data. If the user has given no client data, say the example is illustrative and ask for the TB, prior-year FS and management letter) |
 
 Most real questions cross two or three rows. For example, "can we do the tax return for our listed audit client?" needs the ethics file (NAS and tax provisions, PIE), the Cambodian file (SERC listed-entity status, GDT) and the ISQM file (whether the firm's independence policies cover it).
 
@@ -114,3 +115,4 @@ Watch for these and raise them proactively when they are relevant:
 - `references/ies-competence.md`: IES 1–8 mapped to firm HR, CPD and partner competence.
 - `references/engagement-workflow.md`: ISA-by-ISA procedures and documentation.
 - `assets/compliance-checklist.md`: a combined firm and engagement compliance checklist template.
+- `assets/isa315-risk-assessment-example.md`: a worked ISA 315 (Revised 2019) risk assessment working paper (paras 13–38), with teaching notes.
