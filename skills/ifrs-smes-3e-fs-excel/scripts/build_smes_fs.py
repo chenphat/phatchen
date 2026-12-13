@@ -253,7 +253,7 @@ def build(tb, aje, a):
     rows = [
         [("1 Paste TB", "TB_CY"), ("2 Map accounts", "COA_Map"), ("3 Adjust (AJE)", "AJE"), ("4 Working TB", "WTB"), ("5 FS lines", "FS_Lines")],
         [("6 Position (SFP)", "SFP"), ("7 Profit/OCI (SCI)", "SCI"), ("8 Equity (SOCE)", "SOCE"), ("9 Cash flows (SCF)", "SCF"), ("10 Notes", "Notes")],
-        [("11 Four statements", "Four_Statements"), ("12 SIRE option", "SIRE"), ("13 CF workings", "CF_Workings"), ("14 Checks", "Checks"), ("15 PY / opening TB", "TB_PY")],
+        [("11 Four statements", "Four_Statements"), ("12 SIRE option", "SIRE"), ("13 CF workings", "CF_Workings"), ("14 Checks", "Checks"), ("15 Governance", "Governance")],
     ]
     for i, row in enumerate(rows):
         rr = 27 + i * 2
@@ -265,7 +265,7 @@ def build(tb, aje, a):
                 w(cv, f"{'DFHJ'[j]}{rr}", "->", bold=True, h="center", color=NAVY)
     w(cv, "B27", "Input and mapping", italic=True, color=GREY)
     w(cv, "B29", "The complete set (Section 3.17)", italic=True, color=GREY)
-    w(cv, "B31", "Teaching, options and control", italic=True, color=GREY)
+    w(cv, "B31", "Teaching, control and sign-off", italic=True, color=GREY)
     w(cv, "B34", "COLOUR LEGEND", bold=True, color=NAVY)
     for i, (k, d, col, fl) in enumerate([
         ("Blue text / yellow fill", "Input: TB exports, mapping, AJEs, policy choices", BLUE, FILL_IN),
@@ -281,6 +281,7 @@ def build(tb, aje, a):
         "3. Clear AJE and post this year's adjusting entries (Dr = Cr per JE).",
         "4. Choose presentation policies in C12:C16 - statements re-format themselves.",
         "5. Checks must read ALL CHECKS OK; then complete the text notes marked [complete].",
+        "6. Governance: preparer and reviewer tick the 3E checklist and clear the judgements register; approver signs. Statements show DRAFT until then.",
     ]):
         w(cv, f"B{41+i}", s)
 
@@ -994,7 +995,10 @@ def build(tb, aje, a):
     nl("Total future minimum lease payments", [f"=SUM(C{l0}:C{l0+2})", f"=SUM(D{l0}:D{l0+2})"], bold=True, border=TOP)
     nr[0] += 1
     nh("17. Related parties (Section 33) and events after the reporting period (Section 32)")
-    ntext("[complete] Key management personnel compensation in total; related-party transactions and balances; date of authorisation for issue and who authorised it.", color=GREY)
+    ntext("[complete] Key management personnel compensation in total; related-party transactions and balances.", color=GREY)
+    w(nt, f"B{nr[0]}", '=IF(OR(Governance!$C$9="",Governance!$D$9=""),"[pending] Date of authorisation for issue and who authorised it (Section 32.9) - completed from the Governance sign-off.","These financial statements were authorised for issue by "&Governance!$C$9&" on "&TEXT(Governance!$D$9,"d mmmm yyyy")&".")', size=9, wrap=True)
+    nt.merge_cells(f"B{nr[0]}:G{nr[0]}")
+    nr[0] += 1
 
     # ======================================================== Four_Statements (infographic linkage)
     fs4 = wb.create_sheet("Four_Statements")
@@ -1145,12 +1149,21 @@ def build(tb, aje, a):
         ws_.conditional_formatting.add(rng, FormulaRule(formula=[f'ISNUMBER(SEARCH("OK",{tl}))'], fill=green))
         ws_.conditional_formatting.add(rng, FormulaRule(formula=[f'NOT(ISNUMBER(SEARCH("OK",{tl})))'], fill=red))
 
+    # ======================================================== Governance (roles, 3E checklist, register, sign-off)
+    crow = {lab: 7 + i for i, (lab, _) in enumerate(checks)}
+
+    def chk(*labels):  # auto-evidence from Checks rows
+        parts = ",".join(f'Checks!D{crow[l]}="OK"' for l in labels)
+        return f'=IF(AND({parts}),"OK","CHECK")'
+
+    build_governance(wb, cv, chk)
+
     # ======================================================== order, tabs, print
     order = ["Cover", "TB_CY", "TB_PY", "TB_OPEN", "COA_Map", "AJE", "WTB", "FS_Lines", "SFP", "SCI", "SOCE", "SIRE",
-             "SCF", "CF_Workings", "Notes", "Four_Statements", "Checks"]
+             "SCF", "CF_Workings", "Notes", "Four_Statements", "Checks", "Governance"]
     tabs = {"Cover": NAVY, "TB_CY": BLUE, "TB_PY": BLUE, "TB_OPEN": BLUE, "COA_Map": BLUE, "AJE": BLUE, "WTB": GREY,
             "FS_Lines": GREY, "CF_Workings": GREY, "SFP": "00B050", "SCI": "00B050", "SOCE": "00B050", "SIRE": "92D050",
-            "SCF": "00B050", "Notes": "00B050", "Four_Statements": MAROON, "Checks": "C00000"}
+            "SCF": "00B050", "Notes": "00B050", "Four_Statements": MAROON, "Checks": "C00000", "Governance": "7030A0"}
     wb._sheets = [wb[n] for n in order]
     for ws in wb.worksheets:
         ws.sheet_properties.tabColor = tabs[ws.title]
@@ -1159,6 +1172,208 @@ def build(tb, aje, a):
         ws.sheet_properties.pageSetUpPr.fitToPage = True
         ws.page_setup.fitToHeight = 0
     return wb
+
+
+GOV_STATUS = "Governance!$C$4"   # fixed address used by DRAFT banners and the Cover
+GOV_APPROVER, GOV_APPROVE_DATE = "Governance!$C$9", "Governance!$D$9"
+
+# (section, requirement, where in workbook, auto-evidence check labels or None)
+CHECKLIST = [
+    ("3.2-3.3", "Explicit and unreserved statement of compliance with the Standard in the notes", "Notes 1", None),
+    ("3.8-3.9", "Going concern assessed for at least 12 months; material uncertainties disclosed", "Notes 2", None),
+    ("3.14", "Comparative information for all amounts (and narrative where relevant)", "All statements",
+     ("SFP balances - PY", "SCF closing cash = SFP cash (PY)")),
+    ("3.17", "Complete set: SFP, SCI (or IS + SCI), SOCE, SCF, notes", "SFP, SCI, SOCE, SCF, Notes",
+     ("SFP balances - CY", "Profit per SCI = net P&L accounts in WTB (CY)")),
+    ("3.18 / 6.4", "SIRE presented only if eligible (no OCI or other equity movements)", "SIRE!B4", None),
+    ("3.20-3.24", "Identification: entity, period, currency, rounding level", "Cover C5:C8, headings", None),
+    ("4.2-4.3", "Minimum SFP line items present where material; additional lines where relevant", "SFP", None),
+    ("4.4-4.8", "Current / non-current classification correct (deferred tax non-current)", "SFP", None),
+    ("4.11", "Sub-classifications presented", "Notes 4", ("Note 4 sub-classifications agree to SFP",)),
+    ("4.12", "Share capital: number, par value, reconciliation of shares, reserves described", "Notes 15", None),
+    ("5.2 / 5.4", "OCI items correctly identified; tax on OCI presented", "SCI rows 24-30", ("Deferred tax roll-forward (CY + PY)",)),
+    ("5.5", "Minimum SCI line items: revenue, finance costs, tax, profit, each OCI item, TCI", "SCI", None),
+    ("5.10", "No items presented as extraordinary", "SCI", None),
+    ("5.11", "Expenses analysed by nature or function, applied consistently", "Cover C12, SCI, Notes 6",
+     ("Expenses by function = by nature (CY + PY)", "Note 6 expense analysis agrees to SCI")),
+    ("6.3", "SOCE reconciles each component; agrees to SCI and SFP", "SOCE",
+     ("SOCE CY opening = TB opening balances", "Statement links (SCI->SOCE->SFP, SCF->SFP)")),
+    ("7.14-7.16", "Interest and dividend classification consistent with prior period", "Cover C14:C16", None),
+    ("7.17", "Income tax paid in operating unless specifically identified", "SCF", None),
+    ("7.18", "Non-cash investing and financing transactions excluded and disclosed", "SCF, Notes", None),
+    ("7.20-7.21", "Cash components reconciled to SFP; restricted cash disclosed", "SCF",
+     ("SCF closing cash = SFP cash (CY)",)),
+    ("Section 7 (3E)", "Supplier finance arrangements / financing liabilities disclosures considered", "Notes 11",
+     ("Note 11 borrowings reconciliation agrees",)),
+    ("8.5-8.7", "Material accounting policy information, judgements and estimation uncertainty", "Notes 3", None),
+    ("11", "Financial instruments: classification and impairment of receivables supported", "Notes 10", None),
+    ("12 / 16 / 17", "Fair values (investment property, revalued land) supported by valuation evidence", "Notes 7, 9",
+     ("Investment property roll-forward (CY + PY)", "Note 7 PPE reconciliation agrees to SFP")),
+    ("20", "Lease classification; operating lease commitments disclosed", "Notes 16", None),
+    ("23", "Revenue: five-step model applied; disaggregation; contract balances", "Notes 5", None),
+    ("29", "Current and deferred tax; tax reconciliation; tax on OCI", "Notes 14", ("Deferred tax roll-forward (CY + PY)",)),
+    ("32", "Events after the reporting period; date of authorisation and who authorised", "Notes 17", None),
+    ("33", "Related parties and key management personnel compensation", "Notes 17", None),
+    ("35 / transition", "First application of the Third Edition: transition provisions applied and disclosed", "Notes 1-3", None),
+    ("AI governance", "Every AI-drafted caption, policy text and Section citation verified against the official Standard",
+     "All sheets", None),
+    ("Data integrity", "TB agrees to the general ledger; all model checks OK", "TB sheets, Checks",
+     ("TB_CY balances (Dr = Cr)", "Accounts not mapped (count)", "Adjusted WTB nets to zero")),
+]
+
+# (area, judgement/assumption, section, source)
+REGISTER = [
+    ("Mapping", "Each ledger account mapped to an FS line, nature and sub-classification by substance", "4.11 / 5.11", "AI-proposed"),
+    ("Cash flows", "No disposals of PPE or intangibles in either year (capex derived from NBV movement)", "7.10", "AI-proposed"),
+    ("Cash flows", "Interest paid equals finance cost (no accrued interest); interest received equals finance income", "7.14", "AI-proposed"),
+    ("Cash flows", "Dividends declared were paid in the same year", "7.16", "AI-proposed"),
+    ("Presentation", "Classification policies on Cover C12:C16 are the entity's chosen, consistently applied policies", "5.11 / 7.14-7.16", "AI-proposed"),
+    ("Measurement", "Investment property fair value is reliably measurable without undue cost or effort", "16", "AI-proposed"),
+    ("Measurement", "Land carried under the revaluation model; whole class revalued; valuer independent", "17", "AI-proposed"),
+    ("Measurement", "Impairment allowance on receivables adequate per aged review", "11", "AI-proposed"),
+    ("Revenue", "Goods recognised at a point in time; services over time; advance billings are contract liabilities", "23", "AI-proposed"),
+    ("Tax", "Current tax per tax computation; deferred tax at statutory rate on timing differences", "29", "AI-proposed"),
+    ("Standard", "Third Edition requirements cited in the workbook were drafted by AI and need checking against the official text", "All", "AI-proposed"),
+]
+
+ROLES = [
+    ("AI assistant (e.g. Claude)", "Drafts the workbook, formulas, mapping proposals, AJE support and note text; runs the checks; lists every judgement it made in the register.",
+     "Does not: claim compliance, tick checklist or register items, enter names or dates in sign-off, or invent missing facts."),
+    ("Preparer (accountant)", "Owns the TB, mapping and AJEs; completes [complete] notes; ticks the Preparer column of the checklist with evidence.",
+     "Accountable for data completeness and accuracy."),
+    ("Reviewer (finance manager / senior)", "Challenges judgements and assumptions; verifies IFRS for SMEs 3E requirements against the Standard; clears queries.",
+     "Accountable for technical compliance review; independent of preparation."),
+    ("Approver (directors / management)", "Takes responsibility for the financial statements and the compliance statement (3.3); authorises them for issue (32.9).",
+     "Accountable for the financial statements."),
+    ("External auditor (if any)", "Independent opinion under ISAs; not part of the entity's governance and does not prepare or approve.",
+     "Independent - informed, not responsible for preparation."),
+]
+
+
+def build_governance(wb, cv, chk):
+    """Roles & responsibilities, 3E compliance checklist, judgements register, sign-off and issue gate."""
+    g = wb.create_sheet("Governance")
+    g.sheet_view.showGridLines = False
+    widths(g, {"A": 5, "B": 30, "C": 58, "D": 26, "E": 14, "F": 13, "G": 13, "H": 34, "I": 10})
+    w(g, "A1", "Governance - roles, IFRS for SMEs 3E compliance review and sign-off", bold=True, size=14, color=NAVY)
+    w(g, "A2", "AI builds the model; people are responsible for getting it right (Prompt -> Review -> Govern). Only the named humans may complete the yellow status and sign-off cells.",
+      italic=True, color=MAROON, size=9)
+    back(g, "H1")
+    w(g, "B4", "ISSUE STATUS", bold=True, size=12)
+    # C4 status formula written after the tables (needs ranges)
+    hdr(g, 6, ["", "Sign-off", "Name", "Date", "Responsibility confirmed"], col0=1)
+    signs = [("Prepared by", "Preparer: TB, mapping, AJEs and notes complete and supported"),
+             ("Reviewed by", "Reviewer: checklist and register reviewed; queries cleared"),
+             ("Approved for issue by", "Approver: responsible for the FS and compliance statement (3.3); authorised for issue (32.9)")]
+    for i, (role, resp) in enumerate(signs):
+        r = 7 + i
+        w(g, f"B{r}", role, bold=True)
+        w(g, f"C{r}", None, color=BLUE, fill=FILL_IN)
+        w(g, f"D{r}", None, color=BLUE, fill=FILL_IN, fmt="dd-mmm-yyyy")
+        w(g, f"E{r}", resp, size=8, wrap=True)
+        g.merge_cells(f"E{r}:H{r}")
+        g.row_dimensions[r].height = 24
+    w(g, "B10", "Reviewer must differ from preparer:", italic=True, size=9)
+    w(g, "C10", '=IF(OR(C7="",C8=""),"pending",IF(C7=C8,"NOT INDEPENDENT","OK"))', size=9)
+
+    # Roles
+    w(g, "A12", "A. Roles and responsibilities (RACI)", bold=True, color=NAVY)
+    hdr(g, 13, ["", "Role", "Responsible for", "Boundary / accountability"], col0=1)
+    for i, (role, does, limit) in enumerate(ROLES):
+        r = 14 + i
+        w(g, f"B{r}", role, bold=True, wrap=True)
+        w(g, f"C{r}", does, size=9, wrap=True)
+        w(g, f"D{r}", limit, size=9, wrap=True)
+        g.merge_cells(f"D{r}:H{r}")
+        g.row_dimensions[r].height = 38
+
+    # Checklist
+    c0 = 14 + len(ROLES) + 2
+    w(g, f"A{c0}", "B. IFRS for SMEs (Third Edition) presentation compliance checklist", bold=True, color=NAVY)
+    w(g, f"C{c0}", "Auto evidence comes from Checks; a person must still tick Preparer (Done/N/A) and Reviewer (Agreed/N/A).",
+      italic=True, size=8, color=GREY)
+    hdr(g, c0 + 1, ["#", "Section", "Requirement", "Where in workbook", "Auto evidence", "Preparer", "Reviewer", "Comment / evidence ref", "Complete?"])
+    dvp = DataValidation(type="list", formula1='"Done,N/A,Open"', allow_blank=True)
+    dvr = DataValidation(type="list", formula1='"Agreed,Query,N/A"', allow_blank=True)
+    g.add_data_validation(dvp)
+    g.add_data_validation(dvr)
+    first = c0 + 2
+    for i, (sec, req, where, auto) in enumerate(CHECKLIST):
+        r = first + i
+        w(g, f"A{r}", i + 1, h="center")
+        w(g, f"B{r}", sec, bold=True)
+        w(g, f"C{r}", req, size=9, wrap=True)
+        w(g, f"D{r}", where, size=9, wrap=True)
+        w(g, f"E{r}", chk(*auto) if auto else "Manual", h="center", size=9)
+        w(g, f"F{r}", None, color=BLUE, fill=FILL_IN, h="center")
+        w(g, f"G{r}", None, color=BLUE, fill=FILL_IN, h="center")
+        w(g, f"H{r}", None, color=BLUE, size=9)
+        w(g, f"I{r}", f'=IF(AND(E{r}<>"CHECK",OR(F{r}="Done",F{r}="N/A"),OR(G{r}="Agreed",G{r}="N/A")),"Yes","No")', h="center")
+        dvp.add(f"F{r}")
+        dvr.add(f"G{r}")
+        g.row_dimensions[r].height = 26
+    last = first + len(CHECKLIST) - 1
+
+    # Register
+    r0 = last + 3
+    w(g, f"A{r0}", "C. Judgements and assumptions register (Sections 8.6-8.7) - AI-proposed items need a human conclusion", bold=True, color=NAVY)
+    hdr(g, r0 + 1, ["#", "Area", "Judgement / assumption", "Section", "Source", "Owner", "Conclusion", "Reviewer comment", "Cleared?"])
+    dvc = DataValidation(type="list", formula1='"Accepted,Revise,Open"', allow_blank=True)
+    dvs = DataValidation(type="list", formula1='"AI-proposed,Preparer,Management"', allow_blank=True)
+    g.add_data_validation(dvc)
+    g.add_data_validation(dvs)
+    rf = r0 + 2
+    n_reg = len(REGISTER) + 4  # spare rows for new judgements
+    for i in range(n_reg):
+        r = rf + i
+        w(g, f"A{r}", i + 1, h="center")
+        if i < len(REGISTER):
+            area, txt, sec, src = REGISTER[i]
+            w(g, f"B{r}", area, bold=True)
+            w(g, f"C{r}", txt, size=9, wrap=True)
+            w(g, f"D{r}", sec, size=9)
+            w(g, f"E{r}", src, size=9, color=BLUE)
+        else:
+            for col in "BCDE":
+                w(g, f"{col}{r}", None, color=BLUE, size=9)
+        w(g, f"F{r}", None, color=BLUE, fill=FILL_IN, size=9)
+        w(g, f"G{r}", None, color=BLUE, fill=FILL_IN, h="center")
+        w(g, f"H{r}", None, color=BLUE, size=9)
+        w(g, f"I{r}", f'=IF(C{r}="","",IF(AND(G{r}="Accepted",F{r}<>""),"Yes","No"))', h="center")
+        dvc.add(f"G{r}")
+        dvs.add(f"E{r}")
+        g.row_dimensions[r].height = 26
+    rl = rf + n_reg - 1
+
+    # Gate
+    gate = (f'=IF(AND(Checks!$C$4="ALL CHECKS OK",COUNTIF(I{first}:I{last},"No")=0,COUNTIF(I{rf}:I{rl},"No")=0,'
+            f'COUNTA(C7:C9)=3,COUNT(D7:D9)=3,C10="OK"),"READY FOR ISSUE",'
+            f'"DRAFT - "&IF(Checks!$C$4="ALL CHECKS OK","","model checks failing; ")&IF(C10="NOT INDEPENDENT","reviewer not independent of preparer; ","")'
+            f'&COUNTIF(I{first}:I{last},"No")&" checklist items open; "&COUNTIF(I{rf}:I{rl},"No")&" judgements not cleared; "'
+            f'&(3-MIN(COUNTA(C7:C9),COUNT(D7:D9)))&" sign-offs missing")')
+    w(g, "C4", gate, bold=True)
+    g.merge_cells("C4:H4")
+    w(g, "B5", f'=COUNTIF(I{first}:I{last},"Yes")&" of {len(CHECKLIST)} checklist items complete"', italic=True, size=9, color=GREY)
+    green, red = PatternFill("solid", fgColor="C6EFCE"), PatternFill("solid", fgColor="FFC7CE")
+    for ws_, rng in ((g, "C4"), (cv, "C25")):
+        tl = rng.split(":")[0]
+        ws_.conditional_formatting.add(rng, FormulaRule(formula=[f'{tl}="READY FOR ISSUE"'], fill=green))
+        ws_.conditional_formatting.add(rng, FormulaRule(formula=[f'{tl}<>"READY FOR ISSUE"'], fill=red))
+    for rng in (f"I{first}:I{last}", f"I{rf}:I{rl}"):
+        tl = rng.split(":")[0]
+        g.conditional_formatting.add(rng, FormulaRule(formula=[f'{tl}="Yes"'], fill=green))
+        g.conditional_formatting.add(rng, FormulaRule(formula=[f'{tl}="No"'], fill=red))
+    for rng in (f"E{first}:E{last}",):
+        g.conditional_formatting.add(rng, FormulaRule(formula=[f'E{first}="CHECK"'], fill=red))
+    g.freeze_panes = "A7"
+
+    # Cover + DRAFT banners on every presented statement
+    w(cv, "B25", "ISSUE STATUS (Governance sheet)", bold=True, color=NAVY)
+    c = w(cv, "C25", f"={GOV_STATUS}", bold=True)
+    c.hyperlink = "#'Governance'!A1"
+    banner = f'=IF({GOV_STATUS}="READY FOR ISSUE","","DRAFT - subject to review and approval (see Governance)")'
+    for sh, ref in (("SFP", "A4"), ("SCI", "A4"), ("SOCE", "A4"), ("SCF", "A4"), ("Notes", "A4"), ("SIRE", "A5")):
+        w(wb[sh], ref, banner, bold=True, color="C00000", size=9)
 
 
 def main():

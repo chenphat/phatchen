@@ -1,17 +1,29 @@
 ---
 name: ifrs-smes-3e-fs-excel
-description: 'Prepare and present a complete set of IFRS for SMEs Third Edition (2025) or CIFRS for SMEs financial statements as a fully linked Excel workbook built from a trial balance with live formulas (SUMIFS, INDEX/MATCH, IF policy switches, COUNTIF controls): statement of financial position, comprehensive income (single/two statements, by function or nature), changes in equity, income and retained earnings option, indirect cash flows, notes and tie-out checks. Use whenever someone wants to turn a TB into SME financial statements in Excel, build an IFRS for SMEs FS template or model, teach how the four main statements link (assets − liabilities = equity, opening cash + net cash flow = closing cash), automate SME year-end reporting, or review an SME FS workbook against Sections 3–8 — even if they just say "SME accounts in Excel" or share a trial balance and ask for financial statements.'
+description: 'Prepare, review and govern a complete set of IFRS for SMEs Third Edition (2025) or CIFRS for SMEs financial statements as a fully linked Excel workbook built from a trial balance with live formulas (SUMIFS, INDEX/MATCH, IF policy switches, COUNTIF controls): SFP, comprehensive income (single/two statements, function or nature), changes in equity, income and retained earnings option, indirect cash flows, notes, tie-out checks, plus a governance layer (roles and responsibilities, 3E compliance checklist, judgements register, preparer/reviewer/approver sign-off, DRAFT-until-approved gate). Use whenever someone wants to turn a TB into SME financial statements in Excel, build an IFRS for SMEs FS model, review or sign off SME accounts, set up AI-assisted reporting with human review, or teach how the four main statements link, even if they just say SME accounts in Excel or share a trial balance.'
 ---
 
 # IFRS for SMEs (Third Edition) — trial balance to financial statements in Excel
 
 This skill produces a working Excel model, not a static report. Every figure in the statements is a formula that traces back to a pasted trial balance. Users (often accountants, lecturers and students) can change a policy choice or paste next year's TB and the whole set re-presents itself. That traceability is the point: it is what makes the model auditable and useful in class.
 
+## Roles and responsibilities: AI builds, people are accountable
+
+Work the *Prompt → Review → Govern* way, never *Prompt → Paste → Pray*. Under IFRS for SMEs the financial statements belong to management. Section 3.3 requires management's explicit and unreserved statement of compliance, and Section 32.9 requires disclosure of who authorised the statements for issue and when. Your role is to draft and to check consistency. The **preparer**, an independent **reviewer** and the **approver** are responsible for compliance.
+
+So, when using this skill:
+- **Do:** build traceable formulas and run every check. Record each judgement or assumption you made in the Governance register as "AI-proposed". Mark Standard references you have not verified against the official text. Ask for facts you lack (going concern, related parties, valuations, tax computations, subsequent events) rather than inventing them.
+- **Don't:** tick checklist or register cells, type names or dates into the sign-off, or describe the output as compliant, final, approved or ready for issue. Those are human attestations, and filling them in would fabricate a record. A green Checks sheet proves internal consistency, not compliance with the Standard.
+- **Deliver in DRAFT.** The workbook gates itself: every statement shows a red DRAFT banner until the checks pass, all 31 checklist items are ticked by both preparer and reviewer, the judgements register is cleared, and preparer, reviewer and approver have all signed and dated (the reviewer must be a different person from the preparer).
+
+`references/roles-governance.md` has the RACI, review procedures for each role, the gate logic and the teaching sequence ("Manual first, then AI"). Read it whenever the user asks about review, sign-off, accountability or using AI responsibly.
+
 ## What a good result looks like
 
 - A complete set per **Section 3.17**: statement of financial position, statement of comprehensive income (single statement, or a separate income statement plus a statement of comprehensive income), statement of changes in equity, statement of cash flows, and notes. Comparatives are required by Section 3.14. Where Section 3.18 allows it, the **statement of income and retained earnings** may replace the SCI and SOCE.
 - The flow is TB → mapping → adjustments → working TB → FS lines → statements → notes → checks, and each step has its own sheet.
 - No hard-coded results anywhere downstream of the input sheets. Every input is blue text on a yellow fill, and every cross-sheet link is green.
+- A Governance sheet that makes human review visible and stops the statements from looking final before people have reviewed and approved them.
 - A Checks sheet where everything reads **OK**: TBs balance, the SFP balances on all three dates, SCF closing cash equals SFP cash, SOCE ties to the TB, expenses by function equal expenses by nature, and the note reconciliations agree.
 
 ## Workflow
@@ -35,7 +47,14 @@ This skill produces a working Excel model, not a static report. Every figure in 
    - dividends paid as operating or financing (Section 7.16)
    The statements re-caption and re-classify themselves through `IF` formulas.
 7. **Complete the judgement content** marked `[complete]` in Notes: entity information, key judgements and estimates, related parties and events after the reporting period. These need facts only the user has.
-8. **Deliver** the workbook and summarise the headline figures, the check status and any assumptions you made (for example "no PPE disposals", "dividends declared = paid").
+8. **Hand over for review and governance.** Add any further judgements you made to the Governance register (Source = AI-proposed). Leave the Preparer, Reviewer, Conclusion and sign-off cells empty.
+9. **Deliver** the workbook as a DRAFT. Summarise:
+   - the headline figures and the model-check status
+   - the Governance gate status
+   - the assumptions and judgements that need a human conclusion (for example "no PPE disposals", "dividends declared = paid")
+   - which Standard references you couldn't verify
+   
+   Tell the user which role needs to act next.
 
 If the user's situation goes beyond the generator — associates, discontinued operations, hedging, foreign operations with translation reserves, PPE disposals, borrowings in foreign currency — read `references/excel-build-patterns.md` → "Extending the model". Add line codes and rows using the same SUMIFS pattern, and add a matching check for each new roll-forward.
 
@@ -57,6 +76,7 @@ If the user's situation goes beyond the generator — associates, discontinued o
 | Notes | Section 8: policies, sub-classifications, revenue, expenses by nature, PPE, intangibles, investment property, impairment allowance, borrowings, provisions, employee benefits, tax reconciliation, equity, leases | `SUMIFS` by sub/nature, links to workings |
 | Four_Statements | Teaching sheet: purpose, items, formula and question each statement answers, proved with an example and live | Articulation links |
 | Checks | Tie-outs, overall status | `IF(ABS(diff)<tolerance,"OK","ERROR")` |
+| Governance | Sign-off (preparer, reviewer, approver), RACI, 31-item 3E compliance checklist with auto-evidence, judgements register, issue gate feeding DRAFT banners, the Cover and the Notes authorisation line | `IF(AND(checks OK, open items = 0, sign-offs = 3, reviewer ≠ preparer),"READY FOR ISSUE","DRAFT - …")` |
 
 ## Presentation requirements to respect
 
