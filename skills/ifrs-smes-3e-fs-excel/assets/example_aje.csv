@@ -1,0 +1,18 @@
+je,acc,debit,credit,description
+AJE-01,5020,2700,0,December depreciation not yet run (fixed-asset register)
+AJE-01,6120,900,0,December depreciation not yet run (fixed-asset register)
+AJE-01,1520,0,3600,December depreciation not yet run (fixed-asset register)
+AJE-02,6140,1500,0,Top-up impairment allowance per aged receivables review
+AJE-02,1110,0,1500,Top-up impairment allowance per aged receivables review
+AJE-03,1600,12000,0,Remeasure investment property to fair value (Section 16)
+AJE-03,7100,0,12000,Remeasure investment property to fair value (Section 16)
+AJE-04,1500,15000,0,Revalue land per independent valuer (Section 17)
+AJE-04,9500,0,15000,Revalue land per independent valuer (Section 17)
+AJE-04,9510,3000,0,Deferred tax 20% on land revaluation (Section 29)
+AJE-04,2600,0,3000,Deferred tax 20% on land revaluation (Section 29)
+AJE-05,9000,46000,0,Current income tax provision per tax computation
+AJE-05,2200,0,46000,Current income tax provision per tax computation
+AJE-06,9010,2800,0,Deferred tax on timing differences (Section 29)
+AJE-06,2600,0,2800,Deferred tax on timing differences (Section 29)
+AJE-07,4010,6000,0,Defer service revenue billed in advance (Section 23)
+AJE-07,2100,0,6000,Defer service revenue billed in advance (Section 23)

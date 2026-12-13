@@ -1,0 +1,47 @@
+acc,name,line,nature,sub,open,py,cy_unadjusted
+1000,Cash on hand and at bank,CASH,,Cash at bank and on hand,80000,104000,128000
+1100,Trade receivables,TR,,Trade receivables - gross,120000,130000,150000
+1110,Allowance for impairment of receivables,TR,,Allowance for impairment,-6000,-7000,-6500
+1150,Other receivables and prepayments,TR,,Other receivables and prepayments,15000,16000,18000
+1200,Inventories - merchandise,INV,,Merchandise,150000,165000,180000
+1500,Land - revalued amount,PPE,,Land (revaluation model),300000,320000,320000
+1510,Plant and equipment - cost,PPE,,Plant and equipment - cost,400000,450000,520000
+1520,Plant and equipment - accumulated depreciation,PPE,,Plant and equipment - accumulated depreciation,-120000,-160000,-199400
+1600,Investment property - fair value,INVPROP,,Investment property at fair value,200000,210000,210000
+1700,Software - cost,INTANG,,Software - cost,30000,40000,48000
+1710,Software - accumulated amortisation,INTANG,,Software - accumulated amortisation,-10000,-15000,-21000
+2000,Trade payables,TP,,Trade payables,-90000,-98000,-110000
+2050,Accrued expenses,TP,,Accruals,-20000,-22000,-25000
+2100,Contract liabilities - customer advances,CLIAB,,Contract liabilities (Section 23),-15000,-18000,-15000
+2200,Income tax payable,TAXPAY,,Income tax payable,-12000,-16000,24000
+2300,Bank loan - current portion,BORR_C,,Bank loan - current,-40000,-40000,-40000
+2310,Bank loan - non-current,BORR_NC,,Bank loan - non-current,-200000,-160000,-120000
+2400,Provision for warranties,PROV,,Warranty provision (Section 21),-8000,-9000,-10000
+2500,Seniority indemnity obligation,EMPBEN,,Seniority indemnity (Section 28),-25000,-28000,-31000
+2600,Deferred tax liability,DTL,,Deferred tax liability,-30000,-37400,-37400
+3000,Share capital,SC,,Ordinary shares,-500000,-500000,-500000
+3100,Revaluation surplus - opening,REVAL,,Revaluation surplus,-50000,-50000,-66000
+3200,Retained earnings - opening,RE_OPEN,,Retained earnings,-169000,-169000,-258600
+3300,Dividends declared,DIVD,,Dividends,0,60000,80000
+4000,Revenue - sale of goods,REV,,Sale of goods - point in time,,-900000,-1000000
+4010,Revenue - services,REV,,Services - over time,,-200000,-246000
+5000,Cost of goods sold - materials,COS,Raw materials and consumables used,,,520000,575000
+5010,Cost of sales - direct labour,COS,Employee benefits,,,140000,155000
+5020,Cost of sales - depreciation,COS,Depreciation,,,30000,29300
+5030,Cost of sales - warranty expense,COS,Other expenses,,,6000,7000
+6000,Distribution - salaries,DIST,Employee benefits,,,45000,50000
+6010,Distribution - transport,DIST,Other expenses,,,35000,38000
+6100,Administration - salaries,ADMIN,Employee benefits,,,90000,98000
+6110,Administration - operating lease rent (Section 20),ADMIN,Other expenses,,,24000,26000
+6120,Administration - depreciation,ADMIN,Depreciation,,,10000,10100
+6125,Administration - amortisation of software,ADMIN,Amortisation,,,5000,6000
+6130,Administration - seniority indemnity expense,ADMIN,Employee benefits,,,6000,7000
+6140,Administration - impairment of receivables,ADMIN,Impairment of receivables,,,4000,3500
+7000,Other income - sundry,OOI,,,,-8000,-9000
+7100,Fair value gain - investment property,FVIP,,,,-10000,0
+8000,Interest income on deposits,FININC,,,,-2000,-3000
+8100,Interest expense - bank loan,FINCOST,,,,18000,15000
+9000,Current income tax expense,TAX_CUR,,,,34000,0
+9010,Deferred tax expense,TAX_DEF,,,,3400,0
+9500,OCI - revaluation gain on land,OCI_REVAL,,,,-20000,0
+9510,OCI - deferred tax on revaluation,OCI_REVAL_TAX,,,,4000,0
