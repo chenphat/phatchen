@@ -1,0 +1,26 @@
+item,label,2025,2026,2027
+revenue,Revenue,5201696,6192037,6961623
+cogs,Cost of sales,2473195,2803264,2881575
+sga,"Selling, general and administrative expenses (excluding depreciation and amortisation)",1098977,1287823,1645249
+depreciation,Depreciation of property plant and equipment,500300,500300,563280
+amortisation,Amortisation of intangible assets,104050,104050,104050
+pbt,Profit before tax,845719,1268520,1540890
+tax,Income tax expense,236801,263853,442236
+net_income,Profit for the year,608918,1004667,1098654
+cfo,Net cash from operating activities,,1605453,1729412
+cfi,Net cash from investing activities,,-1607638,-979835
+capex,Purchases of property plant and equipment,,274750,457000
+trade_receivables,Trade receivables,456039,495942,568079
+contract_assets,Contract assets,0,25000,50000
+inventory,Inventories,248196,328745,352913
+current_assets,Total current assets,945679,1312357,1344666
+ppe_net,Property plant and equipment (net),3780377,3494827,3548797
+lt_investments,Long-term investments and other financial assets,300000,1682500,2302500
+total_assets,Total assets,5905734,7218034,7854053
+cash,Cash and cash equivalents,188624,369970,287674
+st_investments,Short-term investments,0,0,0
+trade_payables,Trade payables,166325,219900,186802
+current_liabilities,Total current liabilities,1322072,1617008,1761671
+lt_debt,Non-current borrowings and lease liabilities,1247524,1342844,902923
+total_debt,Total borrowings and lease liabilities (current + non-current),1855574,2114105,1682232
+total_liabilities,Total liabilities,2569596,2977229,2664594
