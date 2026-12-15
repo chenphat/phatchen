@@ -10,6 +10,7 @@ Claude skills for auditors, accountants and finance professionals. Each one foll
 | `related-parties-laws-noclar` | ISA 550, ISA 250, IESBA NOCLAR, AML/CAFIU | `dist/related-parties-laws-noclar.skill` |
 | `audit-completion-evaluation` | ISA 450/520/560/580/260, stand-back, EQR timing, file assembly | `dist/audit-completion-evaluation.skill` |
 | `auditor-reporting-isa-700-series` | Opinion, KAMs, modifications, GC reporting (incl. 2026 changes) | `dist/auditor-reporting-isa-700-series.skill` |
+| `coso-internal-control-isa-audit` | COSO 2013 (cube, 5 components, 17 principles) mapped to ISA 315/240/265/330/610, ELC working paper | `dist/coso-internal-control-isa-audit.skill` |
 | `issa-5000-sustainability-assurance` | ISSA 5000 limited/reasonable assurance, IESSA, GHG | `dist/issa-5000-sustainability-assurance.skill` |
 
 Also included: `docs/skills-gap-analysis.md` (a review of the "10 Claude Skills for Controllers" against this library) and `workpapers/ISA315-risk-assessment-workpaper.md` (an illustrative working paper).

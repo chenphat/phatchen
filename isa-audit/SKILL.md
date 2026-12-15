@@ -49,6 +49,7 @@ This skill is the hub. When a request goes deep into one area, use the specialis
 | Education and CPD | `ies-education-standards`, `cambodia-cpa-ies-benchmarking` |
 | Acceptance and continuance, KYC | `audit-client-acceptance-continuance` |
 | Risk assessment | `isa-315-risk-assessment` (plus `assets/isa315-risk-assessment-example.md` here) |
+| **COSO lens for internal control (auditor side)** | `coso-internal-control-isa-audit` |
 | Controls | `controls-understanding-walkthroughs`, `tests-of-controls-deficiencies`, `it-controls-itgc-service-orgs` |
 | Materiality, sampling, JE testing, analytics | `materiality-sampling`, `journal-entry-testing`, `analytical-review-flux` |
 | **Accounting estimates and experts** | `isa-540-accounting-estimates` |

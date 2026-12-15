@@ -1,0 +1,7 @@
+{
+  "skill_name": "coso-internal-control-isa-audit",
+  "evals": [
+    {"id": 1, "prompt": "Our client is a family-owned construction company in Phnom Penh. The owner approves everything, there is no board, and the chief accountant is his niece. Using COSO, evaluate the control environment for our ISA 315 risk assessment and tell me how it affects our audit approach.", "expected_output": "Evaluates P1-P5 with procedures and evidence; concludes on CE foundation; identifies FS-level risk and management override (ISA 240); overall responses (ISA 330.5); considers ISA 265 significant deficiency and ISA 260 communication; does not recommend auditor designing controls (IESBA)."},
+    {"id": 2, "prompt": "Map the COSO 17 principles to ISA 315 revised components for my audit class at NUM and give one audit procedure and one Cambodian red flag for each.", "expected_output": "A 17-row table mapping principle -> COSO component -> ISA 315 component -> other ISA, with a procedure and a Cambodian red flag each; explains indirect vs direct controls and that the auditor does not opine on IC."}
+  ]
+}
