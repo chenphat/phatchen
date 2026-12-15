@@ -1,0 +1,17 @@
+{
+  "skill_name": "isa-600-group-audits",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We are the Cambodian component auditor for a Thai group. The group instructions set component PM at USD 80k but our statutory audit materiality is 150k. What do we do and what must we report back?",
+      "expected_output": "Applies the lower PM for the work that serves both, confirms independence of the group audit client, and lists the reporting package contents and communications.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Design the scoping for a group with a HK parent and 6 subsidiaries in Cambodia, Vietnam and Laos, and a shared service centre in Phnom Penh.",
+      "expected_output": "Uses risk-based scoping (not significant component mechanics), centralised testing at the SSC, a scoping matrix, component PM, aggregation risk, and GEP involvement.",
+      "files": []
+    }
+  ]
+}

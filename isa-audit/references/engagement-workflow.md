@@ -70,7 +70,7 @@ Apply the versions effective for the period under audit (see `standards-register
 ## 5. Responses
 
 - **ISA 330:** overall responses to FS-level risks (more experienced staff, unpredictability, changes to the nature, timing and extent of procedures). Further audit procedures responsive to the assessed RMM: **substantive procedures for each material SCOTABD regardless of the risk assessment**; tests of details for significant risks (analytics alone are insufficient); tests of controls when relying on them or when substantive procedures alone are insufficient. Roll-forward procedures for interim work.
-- **ISA 500 (or 500 (Revised)):** sufficient appropriate evidence. Relevance and reliability of the information. Information produced by the entity (IPE) must be tested for accuracy and completeness. Under 500 (Revised): attributes of information, and scepticism about external sources and ATT.
+- **ISA 500:** sufficient appropriate evidence. Relevance and reliability of the information. Information produced by the entity (IPE) must be tested for accuracy and completeness. (Proposed revisions to ISA 330/500/520 are exposure drafts only, so do not treat them as requirements.)
 - **ISA 501:** attendance at the **inventory count** (garment, construction materials, retail, agriculture). Litigation and claims (inquiry, legal letters). Segment information.
 - **ISA 505:** external confirmations (banks, receivables, payables, loans). Control over the confirmation process. Consider electronic confirmation platforms, and verify the authenticity of bank confirmations, which is a known fraud risk.
 - **ISA 520:** substantive analytics (developing an expectation, threshold, investigation). Overall analytics near the end.

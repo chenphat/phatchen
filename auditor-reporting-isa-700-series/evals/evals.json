@@ -1,0 +1,17 @@
+{
+  "skill_name": "auditor-reporting-isa-700-series",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft the auditor's report for a SERC-listed company, FY ending 31 Dec 2026, with a KAM on revenue and a material uncertainty on going concern that is adequately disclosed.",
+      "expected_output": "Uses the extant ISA 570/240 (the period begins before 15 Dec 2026), an MURGC section rather than a KAM for the MU, an entity-specific revenue KAM, the correct heading order, the EP name, and the PIE independence disclosure.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We couldn't attend the inventory count for a first-year client and alternative procedures failed. Inventory is 40% of total assets and affects opening retained earnings. What opinion?",
+      "expected_output": "Material and possibly pervasive scope limitation, considering both opening and closing balances; a qualified opinion or disclaimer with reasoning; ISA 510; wording.",
+      "files": []
+    }
+  ]
+}

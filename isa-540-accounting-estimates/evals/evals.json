@@ -1,0 +1,17 @@
+{
+  "skill_name": "isa-540-accounting-estimates",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We audit a Cambodian MFI. Management's ECL model gives USD 4.2m; they added a USD 0.6m 'management overlay' reduction because they think the property market will recover in 2027. How should we audit the ECL and the overlay?",
+      "expected_output": "Classifies ECL as a significant risk on the spectrum, tests method/assumptions/data, challenges the overlay as an indicator of bias, considers a credit specialist (ISA 620), reconciles to NBC provisioning, evaluates disclosures, and considers a KAM.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Client's land was revalued by a valuer the CEO's cousin owns. Can we use the valuation?",
+      "expected_output": "Evaluates management's expert under ISA 500 (objectivity threatened by a family relationship), and suggests an auditor's expert (ISA 620) or independent evidence, with documentation.",
+      "files": []
+    }
+  ]
+}

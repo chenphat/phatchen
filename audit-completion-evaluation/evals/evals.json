@@ -1,0 +1,17 @@
+{
+  "skill_name": "audit-completion-evaluation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here are our uncorrected misstatements: inventory overstated 90k, unrecorded accrual 40k, projected error 35k; OM is 200k. Management won't adjust because it pushes them below the bank covenant. Evaluate.",
+      "expected_output": "Builds the SUD, aggregates to 165k, applies the qualitative covenant factor making it potentially material, requests correction, communicates with TCWG, and covers the representations.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write the audit completion memo checklist for our garment client before the partner signs next week.",
+      "expected_output": "A sequenced completion checklist with owners, the EQR before the report date, ISA 560/580 dating, the stand-back, and 60-day assembly.",
+      "files": []
+    }
+  ]
+}

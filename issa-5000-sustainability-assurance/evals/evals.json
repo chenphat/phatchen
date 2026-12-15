@@ -1,0 +1,17 @@
+{
+  "skill_name": "issa-5000-sustainability-assurance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A Cambodian bank wants limited assurance on its first sustainability report, including Scope 1-3 GHG and green loan portfolio KPIs, for FY2027. We're their financial auditor. Can we accept and how do we plan it?",
+      "expected_output": "IESSA independence (self-review if the firm helped prepare it), preconditions and suitable criteria, ISSA 5000 applicability, limited assurance work effort, Scope 3 evidence limits, experts, and report elements.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Explain the difference between limited and reasonable assurance under ISSA 5000 for a lecture.",
+      "expected_output": "A clear comparison table of risk procedures, work effort and conclusion form, with examples.",
+      "files": []
+    }
+  ]
+}

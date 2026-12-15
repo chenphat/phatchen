@@ -20,7 +20,7 @@
 | **ISQM 1** Quality Management for Firms | Systems designed and implemented by 15 Dec 2022. First annual evaluation within one year after that | Risk-based system, 8 components, annual evaluation by leadership, network requirements and services |
 | **ISQM 2** Engagement Quality Reviews | 15 Dec 2022 (periods beginning on or after 15 Dec 2022 for audits and reviews) | EQ reviewer eligibility, 2-year cooling-off for a former EP, objectivity, performing and documenting the EQR |
 | **ISA 220 (Revised)** Quality Management for an Audit | Periods beginning on or after 15 Dec 2022 | EP's overall responsibility, sufficient and appropriate involvement, direction, supervision and review, stand-back |
-| ISQM 1 / ISA 700 / ISA 260 narrow-scope amendments (PIE / "publicly traded entity" track) | **[verify]** Generally periods beginning on or after 15 Dec 2026 | Extends some listed-entity requirements (for example EQR scope, KAMs, communicating independence) to PIEs as defined by the Code or national law, and replaces "listed entity" with "publicly traded entity" |
+| Narrow-scope amendments to the ISQMs, ISAs and ISRE 2400 (PIE / "publicly traded entity" track) | Issued Sept 2025. Periods beginning on or after 15 Dec 2026 | Extends some listed-entity requirements (for example EQR scope, KAMs, communicating independence) to PIEs as defined by the Code or national law, and replaces "listed entity" with "publicly traded entity" |
 
 ## 2. ISAs: recent revisions (already effective)
 
@@ -40,9 +40,9 @@ These apply to calendar-year 2027 audits. **For a FY ending 31 Dec 2026 period, 
 | Standard | Status | Key changes to expect |
 |---|---|---|
 | **ISA 570 (Revised 2024)** Going Concern | Issued 2025. Effective periods beginning on or after 15 Dec 2026 | The going concern assessment period is at least 12 months **from the date the FS are authorised** (no longer from the period end). Stronger evaluation of management's assessment. Explicit statements on going concern in all auditor's reports (a conclusion on the use of the going concern basis, and whether a material uncertainty exists). Enhanced communication with TCWG and authorities |
-| **ISA 240 (Revised)** Fraud | **[verify]** Approved 2025. Effective periods beginning on or after 15 Dec 2026 | Stronger focus on professional scepticism. Fraud risk factors throughout risk assessment. Fraud-related KAMs for listed entities and PIEs. More robust response to suspected or identified fraud. Communication of fraud matters in the auditor's report |
-| **ISA 500 (Revised)** Audit Evidence | **[verify]** Final approval 2025/26. Check the effective date (expected around Dec 2026 or later) | Attributes of information (relevance, reliability), scepticism about information from external sources and technology, a stand-back on whether sufficient appropriate evidence has been obtained |
-| Technology-related conforming amendments (ISA 500 project) | **[verify]** | Using automated tools and techniques (ATT), data analytics |
+| **ISA 240 (Revised)** Fraud | Issued July 2025. Effective periods beginning on or after 15 Dec 2026 | Stronger focus on professional scepticism. Fraud risk factors throughout risk assessment. Fraud-related KAMs for listed entities and PIEs. More robust response to suspected or identified fraud. Communication of fraud matters in the auditor's report |
+| ISA 620 and ISRE 2400 amendments (IESBA external expert project) | Issued Jan 2026. Periods beginning on or after 15 Dec 2026 | Evaluating an external expert's competence, capabilities and objectivity, aligned with the IESBA Code |
+| **Proposed** ISA 330, ISA 500, ISA 520 (Audit Evidence and Risk Response) | **Exposure drafts only** (Aug 2026, comment period closed 15 Dec 2026). **Not effective: do not apply as requirements** | Audit evidence redefined for a digital environment, relevance and reliability of information, a technology appendix, changes to substantive analytics. Use only for awareness or comment letters. ISA 501 and 505 are still being drafted |
 
 ## 4. Other IAASB pronouncements
 
@@ -86,7 +86,7 @@ Education standards are now maintained under IFAC via the **International Panel 
 | IES 7 | Continuing professional development (CPD): input, output or combination approach, with measurement and verification |
 | IES 8 | Professional competence for **engagement partners** responsible for audits of FS |
 
-Revisions effective 1 Jan 2021 and 2024–25 added ICT and digital skills, professional scepticism and, **[verify]**, sustainability-related learning outcomes. Check the latest IFAC Handbook of International Education Pronouncements.
+Revisions effective 1 Jan 2021 added ICT and professional scepticism learning outcomes. **The 2025 revisions to IES 2, 3 and 4 (sustainability) and IES 6 (assessment principles) take effect on 1 July 2026.** Check the latest IFAC Handbook of International Education Pronouncements.
 
 ## 7. How to determine which version applies
 

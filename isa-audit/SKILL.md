@@ -37,6 +37,30 @@ Classify the request, then load only the references you need:
 
 Most real questions cross two or three rows. For example, "can we do the tax return for our listed audit client?" needs the ethics file (NAS and tax provisions, PIE), the Cambodian file (SERC listed-entity status, GDT) and the ISQM file (whether the firm's independence policies cover it).
 
+## Hand off to specialist skills when they are installed
+
+This skill is the hub. When a request goes deep into one area, use the specialist skill if it is available, and keep this hub for the Cambodian overlay, version discipline and anything that crosses several areas.
+
+| Area | Specialist skill |
+|---|---|
+| New standards and effective dates | `isa-updates-2025-2027` |
+| Firm quality management, EQR | `isqm-quality-management` |
+| Ethics and independence | `iesba-code-ethics-independence` |
+| Education and CPD | `ies-education-standards`, `cambodia-cpa-ies-benchmarking` |
+| Acceptance and continuance, KYC | `audit-client-acceptance-continuance` |
+| Risk assessment | `isa-315-risk-assessment` (plus `assets/isa315-risk-assessment-example.md` here) |
+| Controls | `controls-understanding-walkthroughs`, `tests-of-controls-deficiencies`, `it-controls-itgc-service-orgs` |
+| Materiality, sampling, JE testing, analytics | `materiality-sampling`, `journal-entry-testing`, `analytical-review-flux` |
+| **Accounting estimates and experts** | `isa-540-accounting-estimates` |
+| **Group audits and component auditors** | `isa-600-group-audits` |
+| **Related parties, laws and regulations, NOCLAR, AML** | `related-parties-laws-noclar` |
+| Going concern | `going-concern-assessment` |
+| **Completion, misstatements, subsequent events, representations** | `audit-completion-evaluation` |
+| **Opinion, KAMs, report wording** | `auditor-reporting-isa-700-series` |
+| **Sustainability assurance** | `issa-5000-sustainability-assurance` |
+| Account areas | `revenue-recognition-audit`, `inventory-count-valuation`, `cash-bank-audit`, `fixed-assets-capex-audit`, `ar-aging-ecl-review`, `accruals-provisions-review` |
+| Preparer/controller side | `financial-statement-preparation`, `month-end-close-orchestration`, `balance-sheet-reconciliation`, `flux-variance-analysis`, `technical-accounting-memo`, `audit-readiness-pbc`, `internal-control-framework-design` |
+
 ## How to respond
 
 ### 1. Establish the facts
@@ -82,7 +106,7 @@ Use this summary to orient yourself. The detailed procedures and documentation p
 1. **Acceptance and continuance:** ISQM 1, ISA 210, ISA 220 (Revised), IESBA Code Part 4A independence, AML/CFT client due diligence (Cambodian AML/CFT law: auditors are reporting entities).
 2. **Planning:** ISA 300, ISA 320 (materiality), ISA 260 (communication with TCWG), ISA 510 (initial engagements).
 3. **Risk assessment:** ISA 315 (Revised 2019) understanding of the entity, the framework and the system of internal control, including IT. Inherent risk factors and the spectrum of inherent risk. Significant risks. ISA 240 (Revised) fraud. ISA 250 (Revised) laws and regulations, including Cambodian tax, labour and sector laws. ISA 550 (related parties, which are common in family-controlled Cambodian groups).
-4. **Responses:** ISA 330, ISA 500 (and ISA 500 (Revised) once effective), ISA 501, ISA 505, ISA 520, ISA 530, ISA 540 (Revised), ISA 402, ISA 610, ISA 620, ISA 600 (Revised) for groups.
+4. **Responses:** ISA 330, ISA 500 (the ISA 330/500/520 revisions are only exposure drafts), ISA 501, ISA 505, ISA 520, ISA 530, ISA 540 (Revised), ISA 402, ISA 610, ISA 620, ISA 600 (Revised) for groups.
 5. **Completion:** ISA 450, ISA 560, ISA 570 (Revised 2024), ISA 580, ISA 265, the stand-back on overall evidence, ISQM 2 EQR before the report is dated.
 6. **Reporting:** ISA 700 (Revised), 701 (KAMs for listed entities and, under the IESBA/IAASB PIE track, as required), 705 (Revised), 706 (Revised), 710, 720 (Revised), plus ACAR/SERC/NBC filing.
 7. **Documentation and archiving:** ISA 230. Assemble the file within 60 days of the report date (ISQM 1 / ISA 230.A21), keep it for the longer of the firm's policy and Cambodian law, and protect confidentiality.

@@ -1,0 +1,17 @@
+{
+  "skill_name": "related-parties-laws-noclar",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "During the audit we found the client paid USD 120k in cash 'facilitation fees' to a consultant linked to a customs official. What are our responsibilities?",
+      "expected_output": "ISA 250 suspected non-compliance steps, the IESBA NOCLAR process, ISA 240 fraud implications, an AML/CAFIU STR assessment with a tipping-off check, TCWG escalation, and the effect on the opinion and continuance.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "How do we find undisclosed related parties for a family-owned real estate developer in Phnom Penh?",
+      "expected_output": "Independent sources (MOC registry, land titles, bank confirmations, GDT TP disclosures, payee analysis), significant unusual transactions, the arm's length assertion, and representations.",
+      "files": []
+    }
+  ]
+}

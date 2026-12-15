@@ -51,7 +51,7 @@ Firm policy should define:
 ## 4. Competence areas to prioritise (2026–2027)
 
 - ISA 570 (Revised 2024) and ISA 240 (Revised): new reporting and procedures for periods beginning on or after 15 Dec 2026.
-- ISA 500 (Revised) evidence and the use of automated tools and techniques. **[verify effective date]**
+- Awareness of the proposed ISA 330/500/520 revisions (exposure drafts, Aug 2026), and current use of automated tools and techniques under the extant ISA 500.
 - ISA 600 (Revised) for component auditors of regional groups.
 - ISQM 1 roles: monitoring, RCA, annual evaluation.
 - IESBA: PIE definition, tax planning (effective Dec 2025), technology, sustainability (IESSA).
