@@ -22,7 +22,7 @@ Use the latest IESBA Handbook. In Cambodia, the KICPAA/ACAR-adopted Code applies
 - **Part 3:** Accountants in public practice (conflicts of interest, second opinions, fees, inducements, client assets, NOCLAR S.360).
 - **Part 4A:** Independence for audit and review engagements (Sections 400–990).
 - **Part 4B:** Independence for other assurance engagements.
-- **Part 5 [verify]:** Ethics and independence for sustainability assurance (IESSA), and using the work of external experts.
+- **Part 5:** International Ethics Standards for Sustainability Assurance (IESSA), effective for periods beginning on or after 15 Dec 2026 (value chain independence provisions from July 2028). Plus the revised provisions on **using the work of an external expert** (effective Dec 2026).
 
 ## 2. Fundamental principles and the conceptual framework
 
@@ -54,7 +54,7 @@ General rules:
 | Accounting and bookkeeping (S.601) | Allowed if routine or mechanical, with safeguards; no management responsibility | **Prohibited** |
 | Administrative services (S.602) | Generally allowed | Generally allowed |
 | Valuation (S.603) | Prohibited if material and highly subjective | Prohibited if a self-review threat exists |
-| **Tax services (S.604):** tax return preparation | Generally allowed | Allowed (no self-review in principle). **Tax calculations for the FS: prohibited for PIEs.** Tax planning: prohibited if it creates self-review or depends on a doubtful treatment. Tax planning revisions effective Dec 2025 |
+| **Tax services (S.604):** tax return preparation | Generally allowed | Allowed (no self-review in principle). **Tax calculations for the FS: prohibited for PIEs.** Tax planning: prohibited if it creates self-review or depends on a doubtful treatment. Tax planning provisions (S.280/380) effective for services beginning after 30 June 2025 |
 | Internal audit (S.605) | Allowed with safeguards; no management responsibility | **Prohibited** if related to internal controls over financial reporting, the FS or accounting records |
 | IT systems (S.606) | Allowed with safeguards | **Prohibited** if it forms part of ICFR or produces FS information |
 | Litigation support (S.607), legal (S.608) | Evaluate | Restricted |

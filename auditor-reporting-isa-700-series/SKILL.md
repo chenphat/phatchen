@@ -33,7 +33,7 @@ Then layer: Going concern section (MURGC / GC conclusions) → KAMs (if required
 
 | Situation | Report |
 |---|---|
-| GC basis appropriate, no MU | Under ISA 570 (Revised 2024): a separate **"Going Concern"** section stating the auditor's conclusions that the use of the GC basis is appropriate and that no MU was identified. (Confirm against the final text whether this applies to all entities or only to PTEs and entities where it is required.) For PTEs where events or conditions were identified but no MU exists ("close call"), describe how the auditor evaluated management's assessment |
+| GC basis appropriate, no MU | Under ISA 570 (Revised 2024): a separate **"Going Concern"** section stating the auditor's conclusions that the use of the GC basis is appropriate and that no MU was identified. ISA 570 (Revised 2024) applies to **all audits**. The section states that the conclusions rest on the evidence available up to the report date and are not a guarantee of future viability. **For listed entities / PTEs**, where events or conditions were identified but no MU exists ("close call"), also describe how the auditor evaluated management's assessment. (Check paras 34–38 and the illustrative reports for the exact wording.) |
 | MU exists, adequately disclosed | Unmodified opinion + a **"Material Uncertainty Related to Going Concern"** section (not an EOM) |
 | MU exists, not adequately disclosed | Qualified or adverse (ISA 705), and state in the basis section that an MU exists and is not adequately disclosed |
 | GC basis inappropriate | Adverse opinion (unless the FS are prepared on an acceptable alternative basis such as liquidation, which may need an EOM) |

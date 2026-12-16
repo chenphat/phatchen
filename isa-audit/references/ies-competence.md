@@ -54,7 +54,7 @@ Firm policy should define:
 - Awareness of the proposed ISA 330/500/520 revisions (exposure drafts, Aug 2026), and current use of automated tools and techniques under the extant ISA 500.
 - ISA 600 (Revised) for component auditors of regional groups.
 - ISQM 1 roles: monitoring, RCA, annual evaluation.
-- IESBA: PIE definition, tax planning (effective Dec 2025), technology, sustainability (IESSA).
+- IESBA: PIE definition, tax planning (effective for services after 30 June 2025), technology, sustainability (IESSA).
 - CIFRS updates: IFRS 18 *Presentation and Disclosure in Financial Statements* (international effective date 1 Jan 2027, so watch Cambodian adoption **[verify]**), IFRS 17 for insurers, the IFRS for SMEs 3rd edition.
 - ISSA 5000 sustainability assurance (for firms entering ESG assurance).
 - AML/CFT (CAFIU) and data analytics and IT audit (ISA 315 ITGCs).

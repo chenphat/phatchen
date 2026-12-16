@@ -121,6 +121,7 @@ Details, a scalable risk register and the annual evaluation template are in `ref
 ## Common pitfalls in Cambodian practice
 
 Watch for these and raise them proactively when they are relevant:
+- **Audit scope under Prakas 063 (from the 2026 accounting period):** branches of foreign companies and casinos are now mandatory audits, thresholds are higher and vary by sector, and there are continuing-audit and exemption rules. Re-screen clients at acceptance and continuance (see `references/cambodia-regulatory.md` §3).
 - **Boilerplate risk assessment:** the same significant risks every year with no link to inherent risk factors. ISA 315 (Revised 2019) requires an assessment specific to the entity.
 - **Related parties and family groups:** undisclosed transactions between companies under common control, and loans to or from shareholders. Apply ISA 550 and ISA 240 together.
 - **Cash-intensive businesses and USD/KHR dual currency:** existence of cash, cut-off, functional currency (CIFRS / IAS 21) and exchange rates (the NBC official rate versus the market rate).

@@ -34,15 +34,36 @@
 
 Audit implication: identify the framework early (ISA 210 precondition: an acceptable framework). An ISA 700 "fair presentation" opinion requires a fair presentation framework.
 
-## 3. Which entities must be audited
+## 3. Which entities must be audited (Prakas 063, from the 2026 accounting period)
 
-Under the Law on Accounting and Auditing and its implementing Prakas, an independent audit is required for:
-- **Public interest entities**, regardless of size: listed or public offering entities, banks, MFIs and other financial institutions, insurers, and other entities designated by ACAR. **[verify current ACAR PIE list]**
-- **Non-PIEs meeting the size criteria**: commonly understood as meeting **at least two of three** criteria (annual turnover above KHR 4 billion, total assets above KHR 3 billion, more than 100 employees). **[verify current thresholds and Prakas]**
-- Entities required to be audited by other laws, licences or investment incentives (for example QIPs under the CDC/Law on Investment 2021), donors or lenders.
-- **NGOs/associations** above thresholds set by the relevant regulations. **[verify]**
+**Prakas No. 063 FSA.PrK** (18 Aug 2026) and **ACAR Notification No. 033/26 ACAR** (26 Aug 2026) set out the obligations to file annual FS and to have them independently audited, **from the 2026 accounting period**. They replace **Prakas No. 563 (10 Jul 2020)**. Summary from secondary sources (KPMG, DFDL, Acclime, VSD). **Confirm the figures against the Prakas text before advising a client.**
 
-Audited FS are submitted to ACAR within the statutory deadline (commonly understood as within a set period after year end, often by 30 June for 31 December year ends **[verify]**). Many entities also submit them to GDT, NBC or SERC under their own rules.
+**Audit required regardless of size:**
+- Public enterprises.
+- **Public interest entities**: listed or public offering entities, banks, MFIs and other financial institutions, insurers, and others designated. **[verify the current ACAR PIE list]**
+- **Qualified Investment Projects (QIPs)**.
+- **Branches of foreign companies** (new: not mandatory under Prakas 563).
+- **Casino operators** (named specifically).
+
+**Threshold-based audit:** the "**2 out of 3**" test is kept, with **higher thresholds** and, for the first time, a **turnover threshold that differs by sector**. Reported figures:
+- annual turnover: **KHR 20 billion (commerce), KHR 30 billion (manufacturing), KHR 8 billion (services)**;
+- total assets: **KHR 10 billion**;
+- average employees: per Article 9. **[verify the employee threshold and the full sector table in Article 9]**
+
+**Property developers** that build houses or buildings for sale need an audit if turnover exceeds **KHR 8 billion (≈ USD 2 million)** (Article 8), even if they fall below the Article 9 thresholds.
+
+**Continuing audit:** an enterprise that met the threshold criteria must continue to be audited for **at least three consecutive years** if its annual turnover stays at **KHR 5 billion or more**. A threshold-based enterprise that no longer meets the criteria and has turnover **below KHR 5 billion** may request an **exemption**. The reported request window is 30 days. **[verify]**
+
+**NGOs and NPOs:** a project needs an audit if total project cost exceeds **KHR 2 billion**. An organisation-level test of annual expenditure (reported as **KHR 4 billion**, excluding separately audited projects) applies. **[verify]**
+
+**Sanctions:** monthly fines for late filing are reported. **[verify the amounts]** ACAR also operates a digital platform for filing FS.
+
+**Audit implications:**
+- Update the client acceptance and continuance screening (`audit-client-acceptance-continuance`). Foreign branches and casinos are now mandatory audits, and some former SME clients may fall out of scope or seek exemption.
+- First-time audits of foreign branches and casinos need ISA 510 opening balance work.
+- Casinos also carry AML/CFT exposure (see section 7).
+- Commentators note that related-party transactions now face **greater scrutiny**, given the tax and audit changes together (ISA 550, and GDT transfer pricing under Prakas 986).
+- Audited FS are submitted to ACAR within the statutory deadline. Many entities also file with GDT, NBC or SERC under their own rules. **[verify the deadline under Prakas 063]**
 
 ## 4. Auditor licensing and firm registration
 

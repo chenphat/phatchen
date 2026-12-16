@@ -9,7 +9,7 @@ ISSA 5000 is a principles-based, framework-neutral standard for **limited and re
 
 ## Status and scope
 - **ISSA 5000:** applies to assurance on sustainability information for periods beginning on or after **15 Dec 2026**. Jurisdictions may set their own dates. Earlier engagements used ISAE 3000 (Revised) and ISAE 3410 (GHG).
-- **IESSA:** the IESBA sustainability ethics and independence standards, aligned in timing with ISSA 5000. They apply to all sustainability assurance practitioners, not only auditors.
+- **IESSA:** the IESBA sustainability ethics and independence standards (Part 5 of the Code). Effective for assurance on sustainability information for periods beginning on or after **15 Dec 2026** (early adoption permitted). **Value chain independence provisions apply from July 2028.** They cover all sustainability assurance practitioners, not only auditors. IESBA implementation guidance was issued in Sept 2025.
 - **Cambodia:** at the time of writing there is no confirmed mandatory ISSB adoption or mandatory sustainability assurance requirement. Demand comes from NBC's sustainable finance initiatives (the Cambodian Sustainable Finance Principles), green or sustainability bonds (SERC), development finance lenders, exporters' buyer requirements (EU CSRD/CSDDD value-chain data requests) and parent-group reporting. **Check whether ACAR has adopted ISSA 5000 or IFRS S1/S2, and what the SERC and NBC requirements currently are.**
 
 ## 1. Acceptance and preconditions

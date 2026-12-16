@@ -25,6 +25,8 @@ These three areas share one feature. Management, or the controlling owner, often
 ### A2. Maintain alertness while inspecting records
 Contracts, bank statements, minutes, loan agreements, guarantee arrangements, and **significant transactions outside the normal course of business**. For each of these, ask management about the nature of the transaction and whether related parties are involved.
 
+> **Cambodia 2026:** commentators report that the combined tax changes and Prakas 063 audit framework put related-party transactions under greater GDT and ACAR scrutiny. Expect more questions on transfer pricing documentation and disclosures. **[verify current GDT requirements]**
+
 ### A3. Assess the risks
 - Significant related-party transactions outside the normal course of business are **significant risks**.
 - **Dominant influence** by a related party (an owner who overrides controls, or approves transactions without board oversight) is a fraud risk factor, which may be an FS-level risk.
