@@ -1,0 +1,14 @@
+{
+  "name": "phatchen",
+  "description": "Finance and accounting skills for Claude: the finance-100 skill set.",
+  "owner": {
+    "name": "chenphat"
+  },
+  "plugins": [
+    {
+      "name": "finance-100",
+      "source": "./finance-100",
+      "description": "100 skills for finance professionals (FP&A, close, treasury, tax, audit, strategy, data, people)."
+    }
+  ]
+}

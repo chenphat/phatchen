@@ -1,0 +1,8 @@
+{
+  "name": "finance-100",
+  "version": "1.0.0",
+  "description": "100 skills for finance professionals across FP&A, reporting, close, treasury, tax, strategic finance, analysis, audit, process, data and people. IFRS/CIFRS-first, with US GAAP notes.",
+  "author": { "name": "chenphat" },
+  "license": "MIT",
+  "keywords": ["finance", "accounting", "fp&a", "audit", "tax", "treasury", "ifrs", "cifrs", "cost-accounting"]
+}

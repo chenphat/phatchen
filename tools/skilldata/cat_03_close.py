@@ -1,0 +1,157 @@
+from _common import S
+
+CATEGORY = "Accounting & close"
+
+SKILLS = [
+S(21, "month-end-close-checklist", "Build month-end close checklists",
+  "Builds month-end and year-end close checklists and calendars: tasks by day (D-2 to D+10), owners, reviewers, dependencies, evidence and sign-off. Use when someone asks for a close checklist, close calendar, period-end task list, year-end timetable, or wants to organise or document the closing process.",
+  ["Entity list, ERP/accounting system and sub-ledgers", "Current close tasks and who does them", "Reporting deadlines (management, group, statutory, tax)", "Known pain points"],
+  ["List every recurring close task by area: cut-off, sub-ledger close (AR, AP, inventory, fixed assets, payroll), accruals, prepayments, reconciliations, intercompany, FX revaluation, consolidation, reporting.",
+   "Assign owner, reviewer, due day relative to period end, dependency and evidence required for each task.",
+   "Sequence tasks to remove bottlenecks (critical path) and move work before period end where possible.",
+   "Add controls: review and sign-off points, materiality thresholds.",
+   "Add year-end-only tasks (stock count, impairment tests, provisions review, tax, audit PBC).",
+   "Format as a tracker with status columns."],
+  """Tracker table: # | Area | Task | Owner | Reviewer | Due (D+n) | Dependency | Evidence | Status | Sign-off. Plus a calendar view by day.""",
+  ["Every balance sheet account is covered by a reconciliation task", "Each task has a reviewer different from the preparer", "Deadlines align with reporting dates"],
+  ["Checklist that lists tasks but no owners or evidence", "Single person dependencies"],
+  ["fast-close-acceleration", "account-reconciliation-review", "accrual-prepayment-schedules", "journal-entry-documentation"]),
+
+S(22, "journal-entry-documentation", "Document journal entries & rationale",
+  "Drafts journal entries with debits, credits, account codes and a written rationale and support reference, including adjusting, accrual, reclassification and correcting entries. Use when someone asks 'what is the journal entry for', needs JE support, adjusting entries, double-entry for a transaction, a manual journal for review, or is teaching or learning bookkeeping.",
+  ["The transaction or event and its documents", "Chart of accounts", "Framework (IFRS/CIFRS, SMEs, US GAAP) and policies", "Period and entity"],
+  ["Identify the accounting standard and recognition criteria that apply.",
+   "Determine accounts, amounts and dates; compute any calculations (accrual, allocation, FX) and show them.",
+   "Draft the entry: Dr / Cr, account code and name, amount, description.",
+   "Write the rationale: what, why, standard/policy reference, calculation, supporting document reference.",
+   "Note reversal if it is an accrual, and the approval required.",
+   "Check impact on financial statements."],
+  """| Date | Account | Dr | Cr | Description |
+Rationale paragraph, calculation, support references, reversal date, preparer/approver fields.""",
+  ["Debits equal credits", "Accounts exist in the chart", "Period correct", "Support exists for every figure"],
+  ["Plugging differences to suspense", "No support or explanation for manual journals"],
+  ["accrual-prepayment-schedules", "month-end-close-checklist", "accounting-policy-memo"]),
+
+S(23, "account-reconciliation-review", "Review account reconciliations",
+  "Prepares and reviews balance sheet account reconciliations: GL vs sub-ledger or third-party evidence, reconciling items ageing, unexplained differences and sign-off. Use when someone shares a reconciliation, asks to reconcile an account, review recs, find breaks, or build a balance sheet reconciliation template.",
+  ["GL balance and supporting detail (sub-ledger, statement, schedule)", "Prior reconciliation", "Materiality threshold"],
+  ["Confirm the GL balance at period end and the independent support balance.",
+   "List reconciling items with date, description, amount and expected clearance date.",
+   "Age reconciling items; flag anything older than 60/90 days or without evidence.",
+   "Check for unusual items: round amounts, items that reverse and re-appear, items posted to wrong period.",
+   "Propose correcting entries for errors.",
+   "Record preparer and reviewer sign-off with dates."],
+  """Reconciliation format: Balance per GL | Balance per support | Reconciling items (listed) | Unexplained difference (should be 0) | Ageing summary | Proposed adjustments | Sign-off.""",
+  ["Unexplained difference is zero or below threshold and explained", "Support is independent of the GL", "Old items have an action"],
+  ["Reconciling GL to itself", "Carrying stale reconciling items forever"],
+  ["bank-reconciliation-review", "intercompany-reconciliation", "month-end-close-checklist"]),
+
+S(24, "chart-of-accounts-design", "Optimize chart of accounts structure",
+  "Designs or rationalises a chart of accounts: numbering, hierarchy, segments (entity, department, project), mapping to financial statements and statutory/tax reporting. Use when someone is setting up books, implementing an ERP, has too many accounts, needs a COA for a Cambodian company, or wants mapping from local COA to IFRS/group reporting.",
+  ["Current COA and account usage (balances, transaction counts)", "Reporting needs: management, statutory, tax, group", "ERP segment capabilities"],
+  ["Define the numbering scheme (e.g. 1 assets, 2 liabilities, 3 equity, 4 revenue, 5 COGS, 6 opex, 7 other income/expense, 8 tax).",
+   "Move analysis that belongs in dimensions (department, location, product, project) out of natural accounts.",
+   "Identify unused, duplicate and catch-all accounts; propose merges.",
+   "Map each account to financial statement lines, disclosure notes and tax forms.",
+   "Write account descriptions and usage rules.",
+   "Plan migration: old-to-new mapping table and opening balances."],
+  """- Proposed COA table: code, name, type, normal balance, FS line, description
+- Old-to-new mapping
+- Segment/dimension design""",
+  ["Every old account maps to a new one", "Mapping produces the same TB totals", "Statutory reporting requirements covered"],
+  ["Thousands of accounts used as a substitute for dimensions", "No owner for COA changes"],
+  ["erp-implementation-plan", "finance-process-mapping", "automated-report-templates"]),
+
+S(25, "accrual-prepayment-schedules", "Prepare accrual and prepayment schedules",
+  "Prepares accrual, provision and prepayment schedules with amortisation, journal entries and support, applying matching and IAS 37 where relevant. Use when someone needs accruals for month end, a prepaid expenses schedule, amortisation of insurance or rent, unbilled cost estimates, or asks how to accrue an expense.",
+  ["Invoices/contracts and service periods", "Goods received not invoiced (GRNI) data", "Prior month schedule", "Materiality threshold"],
+  ["For prepayments: list each item with start date, end date, total, monthly amortisation, balance; generate monthly journal.",
+   "For accruals: identify services received but not invoiced (utilities, professional fees, bonuses, interest); estimate using contracts, POs or run rates.",
+   "Distinguish accruals from provisions (uncertain timing/amount; IAS 37 criteria).",
+   "Reverse prior month accruals or true up when invoices arrive.",
+   "Reconcile schedule closing balance to GL."],
+  """Prepayment schedule: Vendor | Description | Start | End | Total | Monthly | Opening | Additions | Amortised | Closing.
+Accrual schedule: Description | Basis of estimate | Amount | Reversal | Support.
+Journals for the month.""",
+  ["Schedule balances agree to GL", "Amortisation periods match service periods", "Estimates documented"],
+  ["Accruing without basis", "Not reversing accruals, causing double counting"],
+  ["journal-entry-documentation", "month-end-close-checklist", "deferred-revenue-schedule"]),
+
+S(26, "fixed-asset-depreciation-schedule", "Maintain fixed asset & depreciation schedules",
+  "Maintains the fixed asset register and depreciation schedules: additions, disposals, depreciation methods (straight-line, reducing balance, units), impairment and roll-forward reconciliation under IAS 16 / IAS 36, plus tax depreciation differences. Use when someone mentions fixed assets, PP&E, depreciation, asset register, disposals, gain or loss on sale, or capex capitalisation.",
+  ["Asset register: cost, date, class, useful life, residual value, method", "Additions and disposals for the period", "Tax depreciation rules (verify jurisdiction rates)"],
+  ["Validate additions against capitalisation policy and IAS 16 criteria; assign class and life.",
+   "Calculate depreciation per asset for the period (start from the month available for use).",
+   "Process disposals: remove cost and accumulated depreciation, compute gain/loss = proceeds − carrying amount.",
+   "Review for impairment indicators (IAS 36) and changes in useful life (prospective).",
+   "Prepare roll-forward: opening cost, additions, disposals, closing; opening accumulated depreciation, charge, disposals, closing; NBV.",
+   "Compare to tax depreciation to support deferred tax."],
+  """- Asset register extract and depreciation calculation
+- PP&E roll-forward table (note-ready)
+- Journals for depreciation and disposals
+- Book vs tax difference schedule""",
+  ["Roll-forward agrees to GL", "No asset depreciated below residual", "Fully depreciated assets still in use reviewed"],
+  ["Expensing capital items or capitalising repairs", "Retrospective change of useful life (should be prospective)"],
+  ["capex-planning-justification", "deferred-tax-schedule", "lease-accounting-ifrs16"]),
+
+S(27, "intercompany-reconciliation", "Reconcile intercompany transactions",
+  "Reconciles intercompany balances and transactions between group entities, identifies mismatches (timing, FX, missing invoices), proposes settlements and prepares elimination entries. Use when someone mentions intercompany, related-party balances between subsidiaries, IC mismatches, due to/due from, or group eliminations.",
+  ["IC balances from each entity by counterparty", "IC transaction listings", "FX rates and agreed settlement currency"],
+  ["Build a matrix of balances: each entity's receivable vs the counterparty's payable.",
+   "Match transactions; classify differences as timing (in transit), FX, missing booking, wrong counterparty or dispute.",
+   "Agree corrections with both entities and post before consolidation.",
+   "Prepare elimination entries for balances, revenue/cost and unrealised profit.",
+   "Report open items and ageing; propose netting/settlement."],
+  """- IC matrix with differences
+- Difference analysis by cause
+- Correcting and elimination journals""",
+  ["Matrix nets to zero after corrections", "FX differences explained", "Transfer pricing basis consistent"],
+  ["Forcing one side to match without investigation", "Ignoring IC in transit"],
+  ["consolidated-group-reporting", "transfer-pricing-documentation", "account-reconciliation-review"]),
+
+S(28, "revenue-recognition-memo", "Draft revenue recognition memos (ASC 606 / IFRS 15)",
+  "Drafts revenue recognition technical memos and analyses using the five-step model of IFRS 15 / ASC 606: contract, performance obligations, transaction price (variable consideration), allocation and timing. Use when someone asks how or when to recognise revenue, has a new contract type, bundles, licences, warranties, principal vs agent, or needs a revenue policy memo.",
+  ["Contract terms or a contract summary", "Pricing, discounts, rebates, payment terms", "Delivery and acceptance terms", "Framework applicable"],
+  ["Step 1: Confirm a contract exists (approval, rights, payment terms, substance, collectability) and whether contracts combine.",
+   "Step 2: Identify performance obligations: distinct goods/services; series; warranties (assurance vs service).",
+   "Step 3: Determine transaction price: variable consideration (expected value or most likely amount, constrained), significant financing, non-cash, consideration payable to customer.",
+   "Step 4: Allocate on relative standalone selling prices; estimate SSP if not observable.",
+   "Step 5: Recognise over time if a criterion is met (customer consumes, controls WIP, no alternative use + enforceable right to payment), else at a point in time with control indicators.",
+   "Consider principal vs agent, licences, contract costs; draft journal examples and disclosures."],
+  """Memo: Background | Issue | Guidance (paragraph references) | Analysis (5 steps) | Conclusion | Journal entries example | Disclosure implications | Alternatives considered.""",
+  ["Each conclusion cites the standard paragraph", "Numbers in example reconcile", "Alternatives considered"],
+  ["Recognising on invoicing rather than transfer of control", "Ignoring variable consideration constraint"],
+  ["accounting-policy-memo", "deferred-revenue-schedule", "driver-based-revenue-model"]),
+
+S(29, "lease-accounting-ifrs16", "Lease accounting workpapers (IFRS 16)",
+  "Prepares IFRS 16 (and ASC 842) lease workpapers: lease identification, lease term, discount rate, initial measurement of lease liability and right-of-use asset, amortisation schedules, modifications and disclosures. Use when someone has a lease, rental agreement, needs ROU asset or lease liability calculations, or asks about short-term and low-value exemptions.",
+  ["Lease contract terms: payments, escalations, term, options, incentives", "Incremental borrowing rate or implicit rate", "Commencement date and initial direct costs"],
+  ["Assess whether the contract contains a lease (identified asset, right to obtain benefits, right to direct use).",
+   "Apply exemptions where elected (short-term ≤12 months, low-value).",
+   "Determine lease term including options reasonably certain to be exercised.",
+   "Measure lease liability = PV of payments at the discount rate; ROU = liability + prepaid payments + IDC + restoration − incentives.",
+   "Build the schedule: opening liability, interest, payment, closing; ROU depreciation straight-line over shorter of term/life.",
+   "Handle remeasurements and modifications; draft journals and disclosure (maturity analysis)."],
+  """- Lease data summary
+- Amortisation schedule (liability) and ROU depreciation schedule
+- Initial recognition and monthly journals
+- Current/non-current split and maturity analysis""",
+  ["PV calculation reproducible", "Liability unwinds to zero at end", "Current portion correctly split"],
+  ["Using wrong discount rate", "Ignoring extension options", "Under CIFRS for SMEs, leases follow a different model; check framework"],
+  ["fixed-asset-depreciation-schedule", "accounting-policy-memo", "ifrs-gaap-difference-memo"]),
+
+S(30, "deferred-revenue-schedule", "Manage deferred revenue schedules",
+  "Manages deferred (unearned) revenue and contract liability schedules: billings, recognition pattern, roll-forward and reconciliation to GL and contracts. Use when someone bills in advance, sells subscriptions, maintenance, memberships, tuition or annual contracts and needs to track unearned revenue or contract liabilities.",
+  ["Billing data by contract with service periods", "Recognition method (ratably, milestones, usage)", "Prior schedule"],
+  ["Build a contract-level schedule: billing date, amount, service start/end, monthly recognition.",
+   "Recognise revenue per method for the period; compute closing deferred balance.",
+   "Prepare roll-forward: opening + billings − recognised ± adjustments = closing.",
+   "Split current vs non-current portion.",
+   "Reconcile to GL and investigate differences; check cancellations and refunds."],
+  """- Contract-level deferral schedule
+- Roll-forward table
+- Monthly journal and current/non-current split""",
+  ["Roll-forward agrees to GL", "Recognition stops at service end"],
+  ["Recognising full invoice on billing", "Not handling cancellations"],
+  ["revenue-recognition-memo", "accrual-prepayment-schedules"]),
+]
