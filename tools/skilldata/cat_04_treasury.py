@@ -1,0 +1,126 @@
+from _common import S
+
+CATEGORY = "Treasury & cash"
+
+SKILLS = [
+S(31, "daily-cash-position", "Daily cash position reporting",
+  "Produces the daily cash position report: balances by bank, account and currency, cleared vs available funds, expected flows today, and headroom versus minimum cash. Use when someone asks for today's cash, a daily cash report, bank balance summary, treasury dashboard or cash visibility across accounts.",
+  ["Bank balances (statements or bank portal exports) by account and currency", "Expected receipts and payments today/this week", "FX rates", "Minimum balance requirements"],
+  ["Collect prior-day closing and intraday balances for every account.",
+   "Convert to reporting currency at the day's rate while keeping original currency columns.",
+   "Add known flows due today: payments run, payroll, loan payments, large receipts.",
+   "Calculate projected closing position and compare to minimum and facility headroom.",
+   "Flag accounts below minimum or idle surplus that could be swept or invested.",
+   "Compare with yesterday and explain big movements."],
+  """Table: Bank | Account | Currency | Balance (LCY) | Rate | Balance (reporting) | Today in | Today out | Projected close. Summary: total cash, headroom, actions.""",
+  ["Balances agree to bank data", "FX rates dated", "No account omitted"],
+  ["Counting uncleared cheques as available", "Ignoring restricted cash"],
+  ["cash-flow-forecast-13-week", "short-term-liquidity-forecast", "bank-reconciliation-review"]),
+
+S(32, "short-term-liquidity-forecast", "Short-term liquidity forecasting",
+  "Forecasts short-term liquidity (days to weeks), stress tests it, and recommends funding actions, liquidity buffers and contingency plans. Use when someone worries about meeting obligations, needs a liquidity plan, liquidity coverage, stress-testing cash, or asks how much buffer to hold.",
+  ["Cash forecast or receipts/payments detail", "Facilities available and terms", "Stress assumptions (customer delay, revenue drop)"],
+  ["Start from the 13-week cash forecast or build a daily/weekly forecast for the next 4-8 weeks.",
+   "Define liquidity = cash + undrawn committed facilities − restricted cash.",
+   "Run stress scenarios: largest customer pays late, revenue falls x%, supplier demands prepayment.",
+   "Identify the minimum point and the date of any shortfall.",
+   "Propose actions with lead times: draw facility, delay capex, accelerate collections, negotiate terms.",
+   "Set triggers and an escalation plan."],
+  """- Liquidity forecast with headroom line
+- Stress test table
+- Contingency plan with triggers""",
+  ["Only committed facilities counted", "Stress scenarios realistic"],
+  ["Counting uncommitted lines as liquidity", "Ignoring covenant consequences of drawing facilities"],
+  ["cash-flow-forecast-13-week", "debt-covenant-tracking", "credit-facility-analysis"]),
+
+S(33, "bank-reconciliation-review", "Bank reconciliation review & commentary",
+  "Prepares and reviews bank reconciliations: matching statement lines to the cash book, outstanding cheques, deposits in transit, bank errors and unrecorded charges, with commentary and adjusting entries. Use whenever someone shares a bank statement and cash book, asks to do a bank rec, explain differences between bank and book balance, or is teaching bank reconciliation.",
+  ["Bank statement for the period", "Cash book/GL cash account", "Prior reconciliation"],
+  ["Match transactions by amount, date and reference; use fuzzy matching for near matches.",
+   "Classify unmatched: outstanding cheques/payments, deposits in transit, bank charges/interest not in books, errors.",
+   "Prepare reconciliation: balance per bank ± timing items = adjusted bank; balance per books ± unrecorded items = adjusted books; both should equal.",
+   "Draft journals for items to record in books (charges, interest, direct debits).",
+   "Flag stale items (old outstanding cheques), unusual transactions and potential fraud indicators.",
+   "Write a short commentary."],
+  """Two-sided reconciliation statement, list of outstanding items with dates, adjusting journals, commentary.""",
+  ["Adjusted bank = adjusted books", "Prior period outstanding items cleared or explained"],
+  ["Adjusting the books for timing differences", "Ignoring unusual round transfers"],
+  ["account-reconciliation-review", "daily-cash-position"]),
+
+S(34, "fx-exposure-hedging-memo", "FX exposure analysis & hedging memos",
+  "Analyses foreign exchange exposure (transactional, translation, economic), quantifies sensitivity and drafts hedging strategy memos, including IFRS 9 hedge accounting considerations. Use when someone has USD/KHR or other currency exposures, asks about FX risk, forwards, natural hedges, FX sensitivity, or needs a hedging policy or memo.",
+  ["Exposures by currency: receivables, payables, forecast flows, foreign-currency debt, net investments", "Functional currency", "Risk appetite and available instruments"],
+  ["Map exposures by currency and timing bucket; net natural offsets.",
+   "Quantify sensitivity: impact on profit and equity of a ±x% move.",
+   "Evaluate options: natural hedging, pricing in functional currency, forwards, options, swaps; cost and availability (note limited derivative markets in some countries).",
+   "Recommend hedge ratio and tenor in line with policy.",
+   "Note hedge accounting requirements under IFRS 9 (documentation, economic relationship, effectiveness) if elected.",
+   "Draft the memo with recommendation."],
+  """- Exposure table by currency and bucket
+- Sensitivity analysis
+- Hedging memo: exposure, objectives, options, recommendation, accounting, risks""",
+  ["Exposures netted correctly", "Sensitivities computed on the right base"],
+  ["Speculating rather than hedging", "Ignoring translation vs transaction distinction"],
+  ["consolidated-group-reporting", "investment-policy-statement"]),
+
+S(35, "debt-covenant-tracking", "Debt covenant compliance tracking",
+  "Tracks financial covenants (leverage, interest cover, DSCR, minimum net worth, current ratio) against loan agreement definitions, forecasts headroom and prepares compliance certificates. Use when someone has bank loans with covenants, asks about covenant headroom, breach risk, compliance certificates or lender reporting.",
+  ["Loan agreements and covenant definitions", "Actual and forecast financials", "Test dates and reporting deadlines"],
+  ["Extract each covenant's exact definition (e.g. EBITDA adjustments, debt definition) from the agreement.",
+   "Calculate covenants on actuals using agreement definitions, not management definitions.",
+   "Forecast covenants for upcoming test dates under base and downside scenarios.",
+   "Calculate headroom (% and absolute EBITDA cushion).",
+   "Draft compliance certificate and early-warning note if headroom is thin.",
+   "Track reporting obligations calendar."],
+  """- Covenant tracker: covenant | definition | threshold | actual | headroom | forecast next 4 tests
+- Compliance certificate draft
+- Risk note and mitigation options""",
+  ["Definitions match the agreement", "Calculations reproducible", "Forecast uses consistent scenarios"],
+  ["Using reported EBITDA instead of covenant EBITDA", "Missing reporting deadlines (also a default)"],
+  ["credit-facility-analysis", "short-term-liquidity-forecast", "scenario-sensitivity-analysis"]),
+
+S(36, "investment-policy-statement", "Draft investment policy statements",
+  "Drafts treasury investment policy statements for surplus cash: objectives (safety, liquidity, yield), permitted instruments, counterparty limits, maturity limits, authorities and reporting. Use when someone needs a cash investment policy, treasury policy, rules for placing deposits, or counterparty risk limits.",
+  ["Cash surplus profile and liquidity needs", "Risk appetite and board requirements", "Banks and instruments available locally"],
+  ["Set objectives in order: preserve capital, maintain liquidity, then yield.",
+   "Define permitted instruments, minimum credit ratings or bank criteria, and prohibited instruments.",
+   "Set counterparty concentration limits, maturity limits and currency rules.",
+   "Assign authorities and segregation of duties.",
+   "Specify reporting, review and breach procedures."],
+  """Policy document: Purpose | Scope | Objectives | Permitted investments | Limits table | Authorities | Reporting | Review | Breaches.""",
+  ["Limits consistent with liquidity forecast", "Clear authority matrix"],
+  ["Chasing yield", "No concentration limits"],
+  ["fx-exposure-hedging-memo", "daily-cash-position"]),
+
+S(37, "payment-run-workflow", "Automate payment run workflows",
+  "Designs and automates supplier payment runs: invoice selection by due date and terms, approval workflow, duplicate checks, bank file preparation and controls. Use when someone wants to streamline AP payments, build a payment proposal, set up approval rules, prevent duplicate or fraudulent payments, or automate weekly payment runs.",
+  ["AP open items with due dates and terms", "Cash available", "Approval matrix", "Bank file format or portal process"],
+  ["Select invoices due within the run window; prioritise critical suppliers and early-payment discounts worth taking.",
+   "Run checks: duplicate invoice numbers/amounts, vendor bank detail changes, blocked vendors, invoice not matched to PO/GRN.",
+   "Prepare payment proposal with totals by supplier and currency for approval.",
+   "Apply approval workflow per matrix; segregate preparer, approver, releaser.",
+   "Generate bank file / upload list; reconcile to approved proposal.",
+   "Post payments and confirm bank execution."],
+  """- Payment proposal table and summary
+- Exceptions list from checks
+- Workflow diagram and control matrix
+- Script or template for selection (optional)""",
+  ["Bank file total equals approved total", "Vendor bank changes independently verified"],
+  ["Accepting bank detail changes by email without call-back", "Same person preparing and releasing payments"],
+  ["internal-controls-documentation", "python-finance-automation", "cash-flow-forecast-13-week"]),
+
+S(38, "credit-facility-analysis", "Credit facility analysis & reporting",
+  "Analyses borrowing and credit facilities: terms comparison, all-in cost, amortisation schedules, interest calculations, utilisation and lender reporting. Use when someone compares loan offers, needs a loan amortisation table, effective interest rate, debt schedule, facility utilisation report or refinancing analysis.",
+  ["Term sheets or loan agreements", "Drawdown and repayment plan", "Fees and security requirements"],
+  ["Summarise terms: amount, tenor, rate (fixed/floating), margin, fees, security, covenants.",
+   "Calculate all-in cost / effective interest rate including fees (IFRS 9 amortised cost).",
+   "Build amortisation schedule: opening, interest, principal, closing.",
+   "Compare offers on cost, flexibility, covenants and risk.",
+   "Report utilisation and headroom monthly."],
+  """- Facility comparison table
+- Amortisation / effective interest schedule
+- Utilisation report""",
+  ["Schedule ends at zero", "EIR reproduces carrying amounts"],
+  ["Comparing nominal rates without fees", "Ignoring prepayment penalties"],
+  ["debt-covenant-tracking", "short-term-liquidity-forecast"]),
+]
